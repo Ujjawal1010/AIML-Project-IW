@@ -21,6 +21,9 @@ class ValidLink(BaseModel):
     context_summary: str = Field(
         description="A concise one-sentence justification detailing why this link passed the quality/relevance filters."
     )
+    publish_date: str = Field(
+        description = "Publishing date for the article. If a date is not explicitly visible in the snippet, output 'Recent'."
+    )
 
 class DiscoveryOutput(BaseModel):
     valid_links: List[ValidLink] = Field(
@@ -39,7 +42,7 @@ def create_impact_weaver_agent():
         model=llm,
         tools=react_tools,
         system_prompt=REACT_SYSTEM_PROMPT
-        # ,response_format=DiscoveryOutput
+        ,response_format=DiscoveryOutput
     )
     
     return agent_graph
@@ -53,15 +56,15 @@ if __name__ == "__main__":
     
     inputs = {"messages": [HumanMessage(content=default_master_query)]}
 
-    # response = agent.invoke(inputs)
+    response = agent.invoke(inputs)
     
-    # print("\n================= VALIDATED PYDANTIC OUTPUT =================")
-    # if "structured_response" in response:
-    #     print(response["structured_response"].model_dump_json(indent=2))
-    # else:
-    #     # Fallback to printing raw message history if parsing state differs
-    #     print(response["messages"][-1].content)
+    print("\n================= VALIDATED PYDANTIC OUTPUT =================")
+    if "structured_response" in response:
+        print(response["structured_response"].model_dump_json(indent=2))
+    else:
+        # Fallback to printing raw message history if parsing state differs
+        print(response["messages"][-1].content)
 
-    for s in agent.stream(inputs, stream_mode="values"):
-        message = s["messages"][-1]
-        message.pretty_print()
+    # for s in agent.stream(inputs, stream_mode="values"):
+    #     message = s["messages"][-1]
+    #     message.pretty_print()

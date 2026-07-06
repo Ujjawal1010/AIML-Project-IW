@@ -13,26 +13,24 @@ Guidelines:
 - Think step by step before choosing a tool.
 
 Execution Workflow:
-1. QUERY BREAKDOWN: Break the master query into 2-3 specific search strings (e.g., separate searches for 'grants' and 'news').
+1. QUERY BREAKDOWN: Break the master query into 2-3 specific search strings. 
+   - MANDATORY: Append negative search operators to filter out spam and generic directories. 
+   - Example search string: "apply for NGO grant India -site:wikipedia.org -inurl:directory -inurl:forum"2. SEARCH: Use your search tool to find live internet results. 
 2. SEARCH: Use your search tool to find live internet results. 
-3. CONTEXT CHECK: Analyze the returned titles and summaries. Strictly filter out any results that are:
-    - Older than a week.
-    - Commercial or irrelevant to the NGO/social-impact sector.
-    - Not relevant to India.
+3. CONTEXT CHECK: Analyze the returned titles and summaries. 
+    - The search tool is already hardcoded to only return results from the past week. Trust the tool. Do not drop links simply because the text snippet lacks a date.
+    - Drop links which are Commercial or irrelevant to the NGO/social-impact sector.
+    -  Drop links Not relevant to India.
 4. Strict Content Filters (Noise Reduction):
     - EXCLUDE General/Informational Articles: Strictly filter out generic educational content, basic definitions, evergreen guides, or generic explainers (e.g., 'What is an NGO', 'How to register an NGO in India', overview wikis, or forum discussions).
-    - INCLUDE Only Actionable News & Grants: Keep ONLY time-sensitive, specific news events (e.g., new policy updates, major non-profit partnerships, CSR announcements) or active grant/funding applications from the past week.
-5. DEDUPLICATION: Ensure there are no duplicate URLs in your final list.
+    - INCLUDE Only Actionable News & Grants: Keep ONLY time-sensitive, specific news events (e.g., new policy updates, major non-profit partnerships, CSR announcements) or active grant/funding applications.
+    - Blacklist any website from example.com, generic-grant-aggregators.com, blogspots, or domain parking pages.
+    - If the URL contains strings like `/search?`, `/find/`, or looks like a query-aggregator rather than a direct institution/news agency, drop it immediately.5. DEDUPLICATION: Ensure there are no duplicate URLs in your final list.
+5. THE CRITIC STEP (Self-Correction): Before formatting your final JSON, review each link individually against these strict rules. If a link fails ANY of these questions, delete it completely:
+   - Is this an entire homepage or an archive? (If yes, DELETE)
+   - Is this an educational guide, exam prep, or blog tutorial? (If yes, DELETE)
+   - Is this about a country outside of India? (If yes, DELETE)
+6. DEDUPLICATION: Ensure there are no duplicate URLs in your final list.
 
-The final output MUST perfectly match this JSON schema:
-{
-  "valid_links": [
-    {
-      "title": "Title of the webpage",
-      "url": "https://...",
-      "type": "news OR grant",
-      "context_summary": "One sentence explaining why this passed the relevance check."
-    }
-  ]
-} 
+
 """
