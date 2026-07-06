@@ -3,9 +3,9 @@ from langchain.agents import create_agent
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage
 from typing import List, Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
-from prompts import REACT_SYSTEM_PROMPT
+from prompts import REACT_SYSTEM_PROMPT, config
 from tools import react_tools
 
 class ValidLink(BaseModel):
@@ -27,8 +27,17 @@ class ValidLink(BaseModel):
 
 class DiscoveryOutput(BaseModel):
     valid_links: List[ValidLink] = Field(
-        description="A verified, structurally validated list of highly relevant links for Indian NGOs."
+        description="A verified, structurally validated list of highly relevant links for Indian NGOs. EXTREMELY IMPORTANT: You MUST extract and include ALL valid links found during the search. Do not truncate the list to a few items."
     )
+
+    @field_validator("valid_links")
+    @classmethod
+    def filter_blacklisted_domains(cls, links: List[ValidLink]) -> List[ValidLink]:
+        filtered = []
+        for link in links:
+            if not any(domain in link.url for domain in config.blacklisted_domains):
+                filtered.append(link)
+        return filtered
 
 def create_impact_weaver_agent():
     # Creates and compiles the ReAct Agent Graph.
