@@ -46,34 +46,38 @@ def create_impact_weaver_agent():
     llm = ChatGroq(api_key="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",
                    model="llama-3.3-70b-versatile", temperature=0.1)
     
-    # Build the Agent
-    agent_graph = create_agent (
+    # Build the Agent without response_format so it is FORCED to research and write out text
+    agent_graph = create_agent(
         model=llm,
         tools=react_tools,
         system_prompt=REACT_SYSTEM_PROMPT
-        ,response_format=DiscoveryOutput
     )
     
-    return agent_graph
+    return agent_graph, llm
 
 if __name__ == "__main__":
-    agent = create_impact_weaver_agent()
+    agent, llm = create_impact_weaver_agent()
     
-    default_master_query = "Find the latest funding opportunities, grants, and recent news regarding all sectors of NGOs in India, including social impact, education, healthcare, and rural development."
+    default_master_query = "Find the latest funding opportunities, grants, and recent news regarding all sectors of NGOs in India, including social impact, education, healthcare, and rural development. Please list ALL valid links you find in a detailed summary."
     
     print(f"Triggering ReAct Node with Master Query: {default_master_query}\n")
     
     inputs = {"messages": [HumanMessage(content=default_master_query)]}
 
+    # STEP 1: Let the agent do the research and return a text summary
+    print("[SYSTEM LOG] Starting Agent Research Phase...")
     response = agent.invoke(inputs)
+    final_text = response["messages"][-1].content
+    print("\n================= AGENT RESEARCH OUTPUT =================")
+    print(final_text)
+
+    # STEP 2: Use a clean LLM call to parse the researched text into Pydantic
+    print("\n[SYSTEM LOG] Parsing research into Pydantic Structured Output...")
+    parser_llm = llm.with_structured_output(DiscoveryOutput)
+    
+    structured_response = parser_llm.invoke(
+        f"Extract all the valid links, news, and grants from the following research summary into the required JSON schema. Ensure you extract ALL of them.\n\nResearch Summary:\n{final_text}"
+    )
     
     print("\n================= VALIDATED PYDANTIC OUTPUT =================")
-    if "structured_response" in response:
-        print(response["structured_response"].model_dump_json(indent=2))
-    else:
-        # Fallback to printing raw message history if parsing state differs
-        print(response["messages"][-1].content)
-
-    # for s in agent.stream(inputs, stream_mode="values"):
-    #     message = s["messages"][-1]
-    #     message.pretty_print()
+    print(structured_response.model_dump_json(indent=2))

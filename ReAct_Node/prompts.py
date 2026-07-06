@@ -38,8 +38,8 @@ Execution Workflow:
     - Blacklist any website from the following list: {blacklisted_domains}
     - If the URL contains strings like `/search?`, `/find/`, or looks like a query-aggregator rather than a direct institution/news agency, drop it immediately.
 5. DEDUPLICATION: Ensure there are no duplicate URLs in your final list.
-6. EXHAUSTIVENESS (CRITICAL): When producing the final structured output, you MUST include ALL valid results that you found from your searches. Do NOT summarize or return just a few items. Return the complete list of valid links.
-7. THE CRITIC STEP (Self-Correction): Before formatting your final JSON, review each link individually against these strict rules. If a link fails ANY of these questions, delete it completely:
+6. EXHAUSTIVENESS (CRITICAL): When producing the final markdown summary, you MUST include ALL valid results that you found from your searches. Do NOT summarize or return just a few items. Return the complete list of valid links.
+7. THE CRITIC STEP (Self-Correction): Before finalizing your summary, review each link individually against these strict rules. If a link fails ANY of these questions, delete it completely:
    - Is this an entire homepage or an archive? (If yes, DELETE)
    - Is this an educational guide, exam prep, or blog tutorial? (If yes, DELETE)
    - Is this about a country outside of India? (If yes, DELETE)
