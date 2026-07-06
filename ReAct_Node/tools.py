@@ -3,7 +3,7 @@ from langchain_community.utilities import DuckDuckGoSearchAPIWrapper
 from langchain_community.tools import DuckDuckGoSearchResults
 
 # DDG search specifically for the past week ('w') and in India ('in-en')
-ddg_wrapper = DuckDuckGoSearchAPIWrapper(region="in-en", time="w", max_results=10)
+ddg_wrapper = DuckDuckGoSearchAPIWrapper(region="in-en", time="d15", max_results=10)
 ddg_search = DuckDuckGoSearchResults(api_wrapper=ddg_wrapper, output_format="list")
 
 @tool

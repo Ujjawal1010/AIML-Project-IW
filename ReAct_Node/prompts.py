@@ -17,6 +17,7 @@ You have access to a set of tools that will be provided to you.
 Guidelines:
 - Understand the user's master request carefully.
 - Decide whether a tool is needed.
+- Always find the results as on the 7th july 2026.
 - Use the most appropriate tool when necessary. You may use multiple tools if required.
 - Use tool outputs as evidence for your answer.
 - If a tool fails, try another approach when possible.

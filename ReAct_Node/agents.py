@@ -1,9 +1,12 @@
 import os
+from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage
 from typing import List, Literal
 from pydantic import BaseModel, Field, field_validator
+
+load_dotenv()
 
 from prompts import REACT_SYSTEM_PROMPT, config
 from tools import react_tools
@@ -42,9 +45,12 @@ class DiscoveryOutput(BaseModel):
 def create_impact_weaver_agent():
     # Creates and compiles the ReAct Agent Graph.
 
-    # Initializing the LLM
-    llm = ChatGroq(api_key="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",
-                   model="llama-3.3-70b-versatile", temperature=0.1)
+    # Initializing the LLM (via Groq)
+    llm = ChatGroq(
+        api_key=os.environ["GROQ_API_KEY"],
+        model="openai/gpt-oss-120b",
+        temperature=0.1,
+    )
     
     # Build the Agent without response_format so it is FORCED to research and write out text
     agent_graph = create_agent(
@@ -58,7 +64,13 @@ def create_impact_weaver_agent():
 if __name__ == "__main__":
     agent, llm = create_impact_weaver_agent()
     
-    default_master_query = "Find the latest funding opportunities, grants, and recent news regarding all sectors of NGOs in India, including social impact, education, healthcare, and rural development. Please list ALL valid links you find in a detailed summary."
+    default_master_query = (
+    "Identify active grant applications, open calls for proposals, corporate CSR funding partnerships, "
+    "and time-sensitive non-profit sector regulatory news in India from the past week. Evaluate the "
+    "relevance of these sources strictly by scanning the titles and text snippets returned by your search tool. "
+    "Immediately discard informational guides, generic directories, overview articles, and 'how-to' explainers. "
+    "Extract and compile a comprehensive list of all specific, actionable URLs found."
+    )
     
     print(f"Triggering ReAct Node with Master Query: {default_master_query}\n")
     
