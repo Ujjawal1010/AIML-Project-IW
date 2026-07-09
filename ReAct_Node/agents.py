@@ -66,7 +66,7 @@ if __name__ == "__main__":
     
     default_master_query = (
     "Identify active grant applications, open calls for proposals, corporate CSR funding partnerships, "
-    "and time-sensitive non-profit sector regulatory news in India from the past week. Evaluate the "
+    "and time-sensitive non-profit sector regulatory and current affairs news in India from the past week. Evaluate the "
     "relevance of these sources strictly by scanning the titles and text snippets returned by your search tool. "
     "Immediately discard informational guides, generic directories, overview articles, and 'how-to' explainers. "
     "Extract and compile a comprehensive list of all specific, actionable URLs found."
