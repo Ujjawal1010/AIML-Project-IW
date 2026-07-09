@@ -146,10 +146,10 @@ class ExtractionResult(BaseModel):
 # ---------------------------------------------------------------------------
 async def extract_from_url(
         url: str,
-        instruction: str,
-        provider: str = "openai/gpt-4o-mini",
+        instruction: str = "Extract all important news from this article, only from the main content and not from the related post or post that appear of the side of the webpage." ,
+        provider: str = "groq/llama-3.3-70b-versatile",
         input_format: str = "markdown",  # the input file type being passed to LLM
-        chunk_token_threshold: int = 1200,
+        chunk_token_threshold: int = 800,
         overlap_rate: float = 0.1,  # 10% overlap so info isn't lost between chunks
         apply_chunking: bool = True,
         temperature: float = 0.0,  # controls creativity of LLM
@@ -175,8 +175,8 @@ async def extract_from_url(
     # Format is "<provider>/<model_name>", e.g. "openai/gpt-4o-mini",
     # "ollama/llama2", "anthropic/claude-3-5-sonnet-latest", etc.
     llm_config = LLMConfig(
-        provider=provider,
-        api_token=os.getenv("OPENAI_API_KEY"),  # swap env var if using another provider
+        provider= provider,
+        api_token=os.getenv("GROQ_API_KEY"),  # swap env var if using another provider
     )
 
     # -- 2b. Build the LLM extraction strategy -------------------------------
@@ -260,8 +260,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--provider",
-        default="openai/gpt-4o-mini",
-        help='LLM provider string, e.g. "openai/gpt-4o-mini", "ollama/llama2"',
+        default="groq/llama-3.3-70b-versatile",
+        help='LLM provider string, e.g. "groq/llama-3.3-70b-versatile"',
     )
     parser.add_argument(
         "--input-format",
