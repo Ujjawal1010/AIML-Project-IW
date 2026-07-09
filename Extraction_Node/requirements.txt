@@ -1,0 +1,5 @@
+# Core dependency: Crawl4AI (includes LiteLLM for provider-agnostic LLM access)
+crawl4ai>=0.5
+
+# Pydantic is used to define extraction schemas
+pydantic>=2.0
