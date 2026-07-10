@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "category": "grant",
+      "title": "Youth for Peace: UNESCO Intercultural Leadership Programme (2026 edition)",
+      "description": "UNESCO's flagship global leadership programme for emerging leaders, supporting community-led initiatives that build intercultural dialogue, social cohesion, and peace. The 2026 edition's theme is human connection and dialogue in the age of AI.",
+      "funding_amount": "$10,000 seed funding per selected participant",
+      "eligibility": "Emerging leaders aged 25 to 45 from around the world, with a demonstrated record of leadership and commitment to intercultural dialogue and social impact",
+      "start_date": "2026-06-23",
+      "end_date": "2026-07-19",
+      "application_mode": "online",
+      "application_url": "https://www.unesco.org/en/interculturaldialogue/youthforpeace"
+    },
+    {
+      "category": "grant",
+      "title": "STDF Project Preparation Grants (PPG) for SPS and Market Access",
+      "description": "Grants from the Standards and Trade Development Facility (STDF) to help organizations assess, design, and prepare technically sound project proposals that strengthen sanitary and phytosanitary (SPS) systems and improve market access; funds can cover SPS capacity evaluations, feasibility studies, or full project-proposal development.",
+      "funding_amount": "up to $50,000",
+      "eligibility": "Public sector SPS bodies, private sector organizations (e.g. farmers' associations, trade groups), and non-profit NGOs with SPS expertise operating in developing countries, including India",
+      "end_date": "2026-08-01",
+      "application_mode": "online",
+      "application_url": "https://www.standardsfacility.org/project/apply"
+    },
+    {
+      "category": "grant",
+      "title": "NGO Grants — Ministry of Tribal Affairs, Government of India (FY 2026-27 Ongoing Projects)",
+      "description": "Central government grant-in-aid scheme funding Voluntary Organizations (VOs) and NGOs working for the welfare and socio-economic development of Scheduled Tribes (STs) across India, administered through an online NGO grant portal that also handles sanctions, fund utilization tracking, and grievance redressal.",
+      "funding_amount": null,
+      "eligibility": "Registered Voluntary Organizations / NGOs working for the welfare and development of Scheduled Tribes in India",
+      "start_date": "2026-04-01",
+      "end_date": "2026-04-30",
+      "application_mode": "online",
+      "application_url": "https://ngo.tribal.gov.in/"
+    },
+    {
+      "category": "news",
+      "title": "Government update on the SMILE scheme for transgender welfare and beggary rehabilitation",
+      "summary": "A government release detailing progress under the SMILE scheme (2021-22 to 2025-26), including over 31,000 individuals identified and nearly 10,000 rehabilitated under the beggary sub-scheme, 21 operational Garima Grehs shelters nationwide, and health coverage for transgender persons under Ayushman Bharat TG Plus.",
+      "published_date": "2026-04-19",
+      "source": "Press Information Bureau (PIB), Government of India",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253621&reg=1&lang=1"
+    },
+    {
+      "category": "news",
+      "title": "Analysis: the 2026 overhaul of India's NGO/FCRA regulations",
+      "summary": "A commentary piece examining how successive amendments to the Foreign Contribution (Regulation) Act and tightening administrative rules have reshaped India's civil society sector, and the tension between state oversight and the autonomy of NGOs reliant on foreign funding.",
+      "published_date": "2026-07-03",
+      "source": "Counterview",
+      "url": "https://www.counterview.net/2026/07/the-administrative-squeeze-inside-2026.html"
+    },
+    {
+      "category": "news",
+      "title": "Habitat for Humanity India and UPS Foundation complete homes for Irula tribal families in Tamil Nadu",
+      "summary": "Habitat for Humanity India, in partnership with the UPS Foundation, completed a housing project for five families from the Irula tribal community in Madhura Mottur village, Kancheepuram district, Tamil Nadu, with each home including a hall, bedroom, kitchen, and sanitation unit.",
+      "published_date": "2026-07-07",
+      "source": "Business Minutes",
+      "url": "https://www.businessminutes.in/2026/07/habitat-for-humanity-india-ups-foundation-build-homes-for-five-irula-tribal-families-in-tamil-nadu.html"
+    }
+  ]
+}

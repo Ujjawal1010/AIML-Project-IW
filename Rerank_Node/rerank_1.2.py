@@ -201,7 +201,7 @@ class NewsItem(BaseModel):
     url: str = Field(None, description="A link to the full news article, if present")
 
 
-ExtractedItem = Union[GrantItem, NewsItem]
+ExtractedItem = Union[GrantItem, NewsItem],Field(discriminator="category")
 
 
 class ExtractionResult(BaseModel):
@@ -266,8 +266,8 @@ class RerankedResult(BaseModel):
 # ---------------------------------------------------------------------------
 class RerankConfig(BaseModel):
     # --- how many results to keep ---
-    top_fraction: float = Field(0.10, description="Fraction of candidates to keep, e.g. 0.10 = top 10%")
-    top_k: Optional[int] = Field(None, description="If set, keep exactly this many items instead of a fraction")
+    top_fraction: float = Field(0.50, description="Fraction of candidates to keep, e.g. 0.10 = top 10%")
+    top_k: Optional[int] = Field(3, description="If set, keep exactly this many items instead of a fraction")
     min_items_returned: int = Field(1, description="Never return fewer than this many items per selection group, even for tiny candidate sets")
     per_category_top: bool = Field(
         False,
