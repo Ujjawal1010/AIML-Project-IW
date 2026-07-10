@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "category": "grant",
+      "title": "Green Startup Innovation Grant",
+      "description": "Funding for early-stage startups building renewable energy hardware or software.",
+      "funding_amount": "up to ₹25 Lakh",
+      "eligibility": "Women-led or MSME-registered early-stage startups in the clean energy sector",
+      "start_date": "2026-06-30",
+      "end_date": "2026-07-30",
+      "application_mode": "online",
+      "application_url": "https://example.gov/apply/green-startup"
+    },
+    {
+      "category": "grant",
+      "title": "Solar Rooftop Subsidy Scheme",
+      "description": "Subsidy for households and small businesses installing rooftop solar panels.",
+      "funding_amount": "Rs. 40,000 per kW",
+      "eligibility": "Households and small businesses in Assam",
+      "start_date": "2025-12-22",
+      "end_date": "2026-07-12",
+      "application_mode": "offline",
+      "application_url": null
+    },
+    {
+      "category": "grant",
+      "title": "National Clean Energy Infrastructure Fund",
+      "description": "Large-scale capital grant for clean energy infrastructure projects.",
+      "funding_amount": "₹5 Crore",
+      "eligibility": "Large enterprises and public sector undertakings",
+      "start_date": "2026-07-05",
+      "end_date": "2026-07-09",
+      "application_mode": "online",
+      "application_url": "https://example.gov/apply/clean-energy-fund"
+    },
+    {
+      "category": "news",
+      "title": "City Council Approves New Wind Farm",
+      "summary": "Local news coverage of a new wind energy project approved this week.",
+      "published_date": "2026-07-08",
+      "source": "Reuters",
+      "url": "https://reuters.com/energy/wind-farm-approved"
+    },
+    {
+      "category": "news",
+      "title": "Startup Blog Claims Big Solar Breakthrough",
+      "summary": "An unverified blog post about a claimed solar efficiency breakthrough, no named source.",
+      "published_date": "2026-07-09",
+      "source": "randomtechblog.example",
+      "url": "https://randomtechblog.example/solar-breakthrough"
+    },
+    {
+      "category": "news",
+      "title": "Historical Retrospective: Energy Policy in the 1990s",
+      "summary": "An old archived news piece with no current relevance.",
+      "published_date": "2024-01-22",
+      "source": "The Hindu",
+      "url": "https://thehindu.com/archive/energy-policy-1990s"
+    }
+  ]
+}
