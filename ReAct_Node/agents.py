@@ -1,4 +1,6 @@
+import json
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_groq import ChatGroq
@@ -48,7 +50,7 @@ def create_impact_weaver_agent():
     # Initializing the LLM (via Groq)
     llm = ChatGroq(
         api_key=os.environ["GROQ_API_KEY"],
-        model="openai/gpt-oss-120b",
+        model="llama-3.3-70b-versatile",
         temperature=0.1,
     )
     
@@ -61,35 +63,39 @@ def create_impact_weaver_agent():
     
     return agent_graph, llm
 
-if __name__ == "__main__":
-    agent, llm = create_impact_weaver_agent()
-    
-    default_master_query = (
+DEFAULT_MASTER_QUERY = (
     "Identify active grant applications, open calls for proposals, corporate CSR funding partnerships, "
     "and time-sensitive non-profit sector regulatory and current affairs news in India from the past week. Evaluate the "
     "relevance of these sources strictly by scanning the titles and text snippets returned by your search tool. "
     "Immediately discard informational guides, generic directories, overview articles, and 'how-to' explainers. "
     "Extract and compile a comprehensive list of all specific, actionable URLs found."
-    )
-    
-    print(f"Triggering ReAct Node with Master Query: {default_master_query}\n")
-    
-    inputs = {"messages": [HumanMessage(content=default_master_query)]}
+)
 
-    # STEP 1: Let the agent do the research and return a text summary
-    print("[SYSTEM LOG] Starting Agent Research Phase...")
+OUTPUT_FILE = Path(__file__).parent / "React_Node_Output_Urls.json"
+
+
+def run_react_discovery(
+    master_query: str = DEFAULT_MASTER_QUERY,
+    output_path: Path = OUTPUT_FILE,
+) -> DiscoveryOutput:
+    agent, llm = create_impact_weaver_agent()
+
+    inputs = {"messages": [HumanMessage(content=master_query)]}
     response = agent.invoke(inputs)
     final_text = response["messages"][-1].content
-    print("\n================= AGENT RESEARCH OUTPUT =================")
-    print(final_text)
 
-    # STEP 2: Use a clean LLM call to parse the researched text into Pydantic
-    print("\n[SYSTEM LOG] Parsing research into Pydantic Structured Output...")
     parser_llm = llm.with_structured_output(DiscoveryOutput)
-    
     structured_response = parser_llm.invoke(
-        f"Extract all the valid links, news, and grants from the following research summary into the required JSON schema. Ensure you extract ALL of them.\n\nResearch Summary:\n{final_text}"
+        "Extract all the valid links, news, and grants from the following research summary "
+        "into the required JSON schema. Ensure you extract ALL of them.\n\n"
+        f"Research Summary:\n{final_text}"
     )
-    
-    print("\n================= VALIDATED PYDANTIC OUTPUT =================")
-    print(structured_response.model_dump_json(indent=2))
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(structured_response.model_dump(), f, indent=2, ensure_ascii=False)
+
+    return structured_response
+
+
+if __name__ == "__main__":
+    run_react_discovery()
