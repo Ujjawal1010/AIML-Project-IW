@@ -1,0 +1,83 @@
+{
+  "items": [
+
+    {
+      "category": "grant",
+      "title": "Solar Rooftop Subsidy Scheme",
+      "description": "Subsidy for households and small businesses installing rooftop solar panels.",
+      "funding_amount": "Rs. 40,000 per kW",
+      "eligibility": "Households and small businesses in Assam",
+      "start_date": "2025-12-22",
+      "end_date": "2026-07-12",
+      "application_mode": "offline",
+      "application_url": null
+    },
+    {
+      "category": "grant",
+      "title": "National Clean Energy Infrastructure Fund",
+      "description": "Large-scale capital grant for clean energy infrastructure projects.",
+      "funding_amount": "₹5 Crore",
+      "eligibility": "Large enterprises and public sector undertakings",
+      "start_date": "2026-07-05",
+      "end_date": "2026-07-09",
+      "application_mode": "online",
+      "application_url": "https://example.gov/apply/clean-energy-fund"
+    },
+    {
+      "category": "news",
+      "title": "City Council Approves New Wind Farm",
+      "summary": "Local news coverage of a new wind energy project approved this week.",
+      "published_date": "2026-07-08",
+      "source": "Reuters",
+      "url": "https://reuters.com/energy/wind-farm-approved"
+    },
+    {
+      "category": "news",
+      "title": "Startup Blog Claims Big Solar Breakthrough",
+      "summary": "An unverified blog post about a claimed solar efficiency breakthrough, no named source.",
+      "published_date": "2026-07-09",
+      "source": "randomtechblog.example",
+      "url": "https://randomtechblog.example/solar-breakthrough"
+    },
+    {
+      "category": "news",
+      "title": "Historical Retrospective: Energy Policy in the 1990s",
+      "summary": "An old archived news piece with no current relevance.",
+      "published_date": "2024-01-22",
+      "source": "The Hindu",
+      "url": "https://thehindu.com/archive/energy-policy-1990s"
+    },
+    {
+        "category": "news",
+        "title": "Delhi: Man arrested for duping, running pyramid scheme in guise of NGO",
+        "summary": "The Economic Offences Wing (EOW) of the Delhi Police arrested Mohd Nazim in connection with an illegal money circulation and pyramid scheme operated under the guise of a non-governmental organisation (NGO) called Khawaja Gareeb Nawaz (KGN). The accused, along with associates, cheated poor and economically weaker persons of around Rs 11 lakh through schemes that falsely promised sewing machines, refrigerators, televisions, washing machines, educational assistance, and marriage benefits. The schemes were structured as a pyramid where existing members had to enrol new members to receive promised benefits.",
+        "published_date": "July 9, 2026",
+        "source": "ANI",
+        "url": "https://www.lokmattimes.com/national/delhi-man-arrested-for-duping-running-pyramid-scheme-in-guise-of-ngo/"
+    },
+     {
+        "category": "news",
+        "title": "PMO directs NGOs to step up emergency aid for flood-hit areas",
+        "summary": "The Prime Minister's Office has asked local and international non-governmental organisations (NGOs) to quickly extend humanitarian assistance to people affected by floods and landslides in Cox's Bazar, Chattogram and other areas. A five-member committee has been formed to approve emergency relief projects and release funds on a round-the-clock basis to expedite relief operations.",
+        "published_date": "9 July 2026, 22:26 PM",
+        "source": "The Daily Star / NGO Affairs Bureau",
+        "url": "https://www.thedailystar.net/news/news/pmo-directs-ngos-step-emergency-aid-flood-hit-areas-4220106"
+     },
+    {
+        "category": "news",
+        "title": "Indian ship recycler denies NGO claims it mishandled LNG carrier oil spill at yard",
+        "summary": "Priya Blue Ship Green Recycling denies NGO claims of mishandling an LNG carrier oil spill at their yard. The company states that prompt action led to successful clean-up of a 62 tonne leak, despite contrary claims from the NGO Shipbreaking Platform.",
+        "published_date": "8 July 2026, 23:21",
+        "source": "TradeWinds",
+        "url": "https://www.tradewindsnews.com/casualties/indian-ship-recycler-denies-ngo-claims-it-mishandled-lng-carrier-oil-spill-at-yard/2-1-2010030"
+      },
+    {
+        "category": "news",
+        "title": "Why the Modi Government Is Tightening the Grip on NGOs: Understanding the Politics, Policy, and Impact of India's FCRA Regime",
+        "summary": "An analysis of successive FCRA amendments and administrative rules that have reshaped India's civil society sector. The article examines the Modi government's expanding regulatory control over NGOs receiving foreign funding, discussing the 2020 amendments including centralized SBI account requirements, reduced administrative expense caps (from 50% to 20%), and bans on regranting foreign funds. It presents both the government's justification for these measures and civil society's concerns about shrinking democratic space.",
+        "published_date": "05/07/2026",
+        "source": "Countercurrents, by Mohd Ziyaullah Khan",
+        "url": "https://countercurrents.org/2026/07/why-the-modi-government-is-tightening-the-grip-on-ngos-understanding-the-politics-policy-and-impact-of-indias-fcra-regime/"
+      }
+  ]
+}

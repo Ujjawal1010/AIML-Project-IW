@@ -1,0 +1,100 @@
+{
+  "items": [
+    {
+      "category": "grant",
+      "title": "HCLTech Grant Edition XII — HCLFoundation CSR Grant for NGOs",
+      "description": "A Corporate Social Responsibility (CSR) grant program from HCLTech, delivered through HCLFoundation, funding NGO-led rural development projects across four thematic categories: Water, Biodiversity, Health, and Education. Winning NGOs also gain national visibility through Pan India Symposiums held in multiple cities.",
+      "funding_amount": "₹5 Crore per category winner for a 4-year project; ₹50 Lakh each for eight runners-up for a 2-year project (₹24 Crore total committed fund)",
+      "eligibility": "Registered nonprofit NGOs with at least five years of experience implementing rural development projects in India, working in Water, Biodiversity, Health, or Education, legally registered under the Societies Registration Act, Indian Trusts Act, or Companies Act (Section 8)",
+      "end_date": "2026-07-05",
+      "application_mode": "online",
+      "application_url": "https://www.hclfoundation.org/hcltech-grant"
+    },
+    {
+      "category": "grant",
+      "title": "Inclusivity Research Grant (IRG) — Anusandhan National Research Foundation (ANRF)",
+      "description": "A national research funding scheme from India's apex research body (ANRF, established under the ANRF Act 2023) supporting independent, frontier research in science and engineering led by Scheduled Caste and Scheduled Tribe researchers, replacing the earlier EMEQ scheme with expanded support and simplified procedures.",
+      "funding_amount": "up to ₹60 lakh plus overheads, over a 3-year project",
+      "eligibility": "Indian nationals from Scheduled Caste (SC) or Scheduled Tribe (ST) communities, holding a PhD in Science/Engineering or an MD/MS/MDS degree, working in a recognized academic institution, national lab, or R&D institution in India, with at least four years of service remaining before superannuation",
+      "application_mode": "online",
+      "application_url": "https://www.anrfonline.in/ANRF/inrg_anrf"
+    },
+    {
+      "category": "grant",
+      "title": "Open Call for Startups and MSMEs for Water Innovation Solutions (India)",
+      "description": "An open call inviting eligible Indian startups and MSMEs to propose innovative solutions addressing challenges in the water sector, compiled among a broader set of funding opportunities closing in July 2026 for organizations working across sustainability, governance, and social impact in India.",
+      "eligibility": "Startups and MSMEs based in India developing water-sector innovation solutions",
+      "end_date": "2026-07-31",
+      "application_mode": "online",
+      "application_url": "https://www2.fundsforngos.org/listing/last-chance-250-funding-opportunities-closing-in-july-2026/"
+    },
+    {
+      "category": "grant",
+      "title": "AIIMS Patna 2nd Incubation and Ignition Call 2026",
+      "description": "A call for applications from the AIIMS Patna Incubation and Innovation Council to support innovative healthcare and medical technology solutions, with a particular focus on medical devices and related health-tech innovation.",
+      "eligibility": "Innovators and organizations developing healthcare and medical technology solutions, particularly medical devices",
+      "end_date": "2026-07-30",
+      "application_mode": "online",
+      "application_url": "https://fundsforcompanies.fundsforngos.org/"
+    },
+    {
+      "category": "grant",
+      "title": "Grant-in-Aid Incubation Program for Agri-Startups (India)",
+      "description": "A structured two-phase incubation program supporting early-stage agri-startups and student innovators to develop, validate, and scale agriculture-sector solutions, including expert mentoring, business and technical validation, intellectual property guidance, and market linkages.",
+      "funding_amount": "up to ₹5,00,000 per selected startup",
+      "eligibility": "Early-stage agri-startups and student innovators in India",
+      "end_date": "2026-05-17",
+      "application_mode": "online",
+      "application_url": "https://www2.fundsforngos.org/science/apply-now-for-grant-in-aid-incubation-program-india/"
+    },
+    {
+      "category": "grant",
+      "title": "UNICEF Call for EOIs: Climate-Resilient WASH Systems in Schools and Anganwadi Centres (India)",
+      "description": "UNICEF invited Expressions of Interest from NGOs and civil society organizations to provide technical assistance strengthening climate-resilient water, sanitation, and hygiene (WASH) systems in schools and Anganwadi (childcare) centres across Jharkhand, India.",
+      "eligibility": "NGOs and civil society organizations (CSOs) with technical expertise in WASH systems, operating in Jharkhand, India",
+      "end_date": "2026-05-15",
+      "application_mode": "online",
+      "application_url": "https://www2.fundsforngos.org/listing/india-funding-landscape-active-calls-and-strategic-opportunities/"
+    },
+    {
+      "category": "news",
+      "title": "New FCRA Rules and the Debate Over Foreign Funding",
+      "summary": "The Union government tightened rules governing foreign contributions received by NGOs under the Foreign Contribution (Regulation) Act, with amendments to the Foreign Contribution (Regulation) Rules notified in June 2026 requiring greater disclosure from organizations, including details of social media accounts, approved activities, and geographical areas of operation.",
+      "published_date": "June 2026",
+      "source": "International Center for Not-for-Profit Law (ICNL) — Civic Freedom Monitor",
+      "url": "https://www.icnl.org/resources/civic-freedom-monitor/india"
+    },
+    {
+      "category": "news",
+      "title": "HCLFoundation Announces ₹24 Crore HCLTech Grant for NGOs",
+      "summary": "HCLFoundation announced Edition XII of the HCLTech Grant, committing ₹24 crore to NGOs across India for community-led, sustainable rural development projects in water, biodiversity, health, and education, alongside Pan India Symposiums in Bhubaneswar, Chennai, Nagpur, and Delhi bringing together NGOs, experts, government, and corporates.",
+      "published_date": "2026-06-19",
+      "source": "India CSR",
+      "url": "https://indiacsr.in/rs-24-cr-grant-for-ngos-apply-today-hcl-foundation/"
+    },
+    {
+      "category": "news",
+      "title": "Analysis: the 2026 overhaul of India's NGO/FCRA regulations",
+      "summary": "A commentary piece examining how successive amendments to the Foreign Contribution (Regulation) Act and tightening administrative rules have reshaped India's civil society sector, and the tension between state oversight and the autonomy of NGOs reliant on foreign funding.",
+      "published_date": "2026-07-03",
+      "source": "Counterview",
+      "url": "https://www.counterview.net/2026/07/the-administrative-squeeze-inside-2026.html"
+    },
+    {
+      "category": "news",
+      "title": "Habitat for Humanity India and UPS Foundation complete homes for Irula tribal families in Tamil Nadu",
+      "summary": "Habitat for Humanity India, in partnership with the UPS Foundation, completed a housing project for five families from the Irula tribal community in Madhura Mottur village, Kancheepuram district, Tamil Nadu, with each home including a hall, bedroom, kitchen, and sanitation unit.",
+      "published_date": "2026-07-07",
+      "source": "Business Minutes",
+      "url": "https://www.businessminutes.in/2026/07/habitat-for-humanity-india-ups-foundation-build-homes-for-five-irula-tribal-families-in-tamil-nadu.html"
+    },
+    {
+      "category": "news",
+      "title": "Government update on the SMILE scheme for transgender welfare and beggary rehabilitation",
+      "summary": "A government release detailing progress under the SMILE scheme (2021-22 to 2025-26), including over 31,000 individuals identified and nearly 10,000 rehabilitated under the beggary sub-scheme, 21 operational Garima Grehs shelters nationwide, and health coverage for transgender persons under Ayushman Bharat TG Plus.",
+      "published_date": "2026-04-19",
+      "source": "Press Information Bureau (PIB), Government of India",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253621&reg=1&lang=1"
+    }
+  ]
+}
