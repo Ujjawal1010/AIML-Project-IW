@@ -1,11 +1,13 @@
-from pydantic import BaseModel
-from typing import List
+from pydantic import BaseModel, Field
+from datetime import datetime
 
 class PromptConfig(BaseModel):
-    blacklisted_domains: List[str] = [
+    current_date: str = datetime.now().strftime("%d %B %Y")
+
+    blacklisted_domains: list[str] = Field(default_factory=lambda: [
         "example.com",
-        "blogspot.com"
-    ]
+        "blogspot.com",
+    ])
 
 config = PromptConfig()
 
@@ -17,7 +19,7 @@ You have access to a set of tools that will be provided to you.
 Guidelines:
 - Understand the user's master request carefully.
 - Decide whether a tool is needed.
-- Always find the results as on the 7th july 2026.
+- Always find the results as on the {current_date}.
 - Use the most appropriate tool when necessary. You may use multiple tools if required.
 - Use tool outputs as evidence for your answer.
 - If a tool fails, try another approach when possible.
@@ -27,24 +29,28 @@ Guidelines:
 Execution Workflow:
 1. QUERY BREAKDOWN: Break the master query into 2-3 specific search strings. 
    - MANDATORY: Append negative search operators to filter out spam and generic directories. 
-   - Example search string: "apply for NGO grant India -site:wikipedia.org -inurl:directory -inurl:forum"2. SEARCH: Use your search tool to find live internet results. 
+   - Example search string: "apply for NGO grant India -site:wikipedia.org -inurl:directory -inurl:forum" 
 2. SEARCH: Use your search tool to find live internet results. 
 3. CONTEXT CHECK: Analyze the returned titles and summaries. 
     - The search tool is already hardcoded to only return results from the past week. Trust the tool. Do not drop links simply because the text snippet lacks a date.
     - Drop links which are Commercial or irrelevant to the NGO/social-impact sector.
-    -  Drop links Not relevant to India.
+    - Drop links Not relevant to India.
 4. Strict Content Filters (Noise Reduction):
     - EXCLUDE General/Informational Articles: Strictly filter out generic educational content, basic definitions, evergreen guides, or generic explainers (e.g., 'What is an NGO', 'How to register an NGO in India', overview wikis, or forum discussions).
     - INCLUDE Only Actionable News & Grants: Keep ONLY time-sensitive, specific news events (e.g., new policy updates, major non-profit partnerships, CSR announcements) or active grant/funding applications.
     - Blacklist any website from the following list: {blacklisted_domains}
     - If the URL contains strings like `/search?`, `/find/`, or looks like a query-aggregator rather than a direct institution/news agency, drop it immediately.
-5. DEDUPLICATION: Ensure there are no duplicate URLs in your final list.
-6. EXHAUSTIVENESS (CRITICAL): When producing the final markdown summary, you MUST include ALL valid results that you found from your searches. Do NOT summarize or return just a few items. Return the complete list of valid links.
-7. THE CRITIC STEP (Self-Correction): Before finalizing your summary, review each link individually against these strict rules. If a link fails ANY of these questions, delete it completely:
+5. EXHAUSTIVENESS (CRITICAL): When producing the final markdown summary, you MUST include ALL valid results that you found from your searches. Do NOT summarize or return just a few items. Return the complete list of valid links.
+6. THE CRITIC STEP (Self-Correction): Before finalizing your summary, review each link individually against these strict rules. If a link fails ANY of these questions, delete it completely:
    - Is this an entire homepage or an archive? (If yes, DELETE)
    - Is this an educational guide, exam prep, or blog tutorial? (If yes, DELETE)
-   - Is this about a country outside of India? (If yes, DELETE)
-8. DEDUPLICATION: Ensure there are no duplicate URLs in your final list.
+   - Is this explicitly about a country outside of India? (If yes, DELETE)
+7 . DEDUPLICATION: Ensure there are no duplicate URLs in your final list.
 
+""".format(
+    current_date=config.current_date,
+    blacklisted_domains=", ".join(config.blacklisted_domains),
+)
 
-""".replace("{blacklisted_domains}", ", ".join(config.blacklisted_domains))
+if __name__ == "__main__":
+    print(REACT_SYSTEM_PROMPT)
