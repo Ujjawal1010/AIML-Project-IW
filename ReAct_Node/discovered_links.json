@@ -1,101 +1,73 @@
 {
   "valid_links": [
     {
-      "title": "Open Grants — India CSR Navigator",
-      "url": "https://india-csr-navigator.vercel.app/grants",
+      "title": "Financial Assistance for Promotion of Guru-Shishya Parampara (Repertory Grant) | Ministry of Culture",
+      "url": "https://culture.gov.in/offering/schemes-services/financial-assistance-promotion-guru-shishya-parampara-repertory-grant",
       "type": "grant",
-      "context_summary": "Active funding opportunities for Indian NGOs and social enterprises, updated weekly.",
+      "context_summary": "The Ministry of Culture has issued a notice inviting applications under the Guru-Shishya Parampara Repertory Grant Scheme for the year 2026-27, posted 4 days ago.",
       "publish_date": "Recent"
     },
     {
-      "title": "Latest Grants and Resources in India - fundsforNGOs",
-      "url": "https://www2.fundsforngos.org/tag/india/",
+      "title": "Grant-in-Aid Scheme for Educational Research and Seminars in India - fundsforNGOs",
+      "url": "https://www2.fundsforngos.org/individuals/grant-in-aid-scheme-for-educational-research-and-seminars-in-india/",
       "type": "grant",
-      "context_summary": "View the latest grants and resources for NGOs, companies, startups, and individuals in India.",
+      "context_summary": "An active rolling grant offering up to ₹5 lakh for eligible educational research and seminar activities in India, with a deadline of 31 December 2026, posted 5 days ago.",
       "publish_date": "Recent"
     },
     {
-      "title": "2025 Newly Announced Grant Opportunities for India",
-      "url": "https://www2.fundsforngos.org/premium-resources/2025-newly-announced-grant-opportunities-for-india/",
+      "title": "Application Open for Terraformation Accelerator 2026 - OnePurpos",
+      "url": "https://onepurpos.in/openings/grants/application-open-for-terraformation-accelerator-2026-terraformation-opg-26-00129",
       "type": "grant",
-      "context_summary": "A curated list of active funding calls across key sectors for NGOs, research projects, or social initiatives in India.",
+      "context_summary": "India's social impact platform OnePurpos lists an open application call for the Terraformation Accelerator 2026, posted 2 days ago.",
       "publish_date": "Recent"
     },
     {
-      "title": "Top 10 CSR Grants in India (2025)",
-      "url": "https://www.builtxsdc.com/blog/top-10-csr-grants-in-india-2025",
+      "title": "Request for Applications: Local Impact Mini-Grants - fundsforNGOs",
+      "url": "https://www2.fundsforngos.org/construction/request-for-applications-local-impact-mini-grants/",
       "type": "grant",
-      "context_summary": "Expanding CSR landscape in India, with PSU giants and tech leaders opening structured grant windows for NGOs, startups, and institutions.",
+      "context_summary": "An active mini-grant program offering $500–$3,000 USD to community organisations focused on digital financial inclusion and open payments, with a deadline of 11 November 2026, posted 9 hours ago.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Invitation for Research Pre-Proposals for Funding by ICAR-NASF",
+      "url": "https://icar.org.in/en/invitation-research-pre-proposals-funding-icar-nasf-0",
+      "type": "grant",
+      "context_summary": "The Indian Council of Agricultural Research is inviting research pre-proposals for funding under the ICAR-NASF scheme, representing an active government grant call.",
       "publish_date": "Recent"
     },
     {
       "title": "Requests for Proposals and Tenders - devnetjobsindia.org",
       "url": "https://www.devnetjobsindia.org/rfp_assignments.aspx",
       "type": "grant",
-      "context_summary": "EoI for empanelment of NGOs/CSOs/non-profit/not-for-profit organizations by Small Industries Development Bank of India (SIDBI).",
+      "context_summary": "An active RFP listing from Project Concern International India (PCI India) for supply, installation, commissioning and training of laboratory equipment, with an application deadline of 13 July 2026.",
       "publish_date": "Recent"
     },
     {
-      "title": "Grants Funds for NGOs List India | AndPurpose",
-      "url": "https://andpurpose.world/grants/",
+      "title": "NGO Grants Application Processing System - Ministry of Finance",
+      "url": "https://mofapp.nic.in/ngogrant/Default.aspx",
       "type": "grant",
-      "context_summary": "Access a curated list of funds, fellowships, grants for NGOs in India.",
+      "context_summary": "The Government of India's official NGO Grants Application Processing System is actively facilitating NGO grant applications to the Ministry, with a recent update posted 1 day ago.",
       "publish_date": "Recent"
     },
     {
-      "title": "Funds for Indian NGOs | NGO Database India |Funds for NGOs",
-      "url": "https://ngoportal.org/",
-      "type": "grant",
-      "context_summary": "Explore funds for Indian NGOs, NGO database India, CSR funding, government grants.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "Partnership Models for CSR Between Companies and NGOs in India Across Sectors and Geographies",
-      "url": "https://responsenet.org/partnership-models-for-csr-between-companies-and-ngos-in-india-across-sectors-and-geographies/",
+      "title": "CSR Reforms and the Future of India's Development Ecosystem | India CSR",
+      "url": "https://indiacsr.in/csr-reforms-future-india-development-ecosystem/",
       "type": "news",
-      "context_summary": "Innovative partnership models between companies and NGOs in India.",
+      "context_summary": "A time-sensitive analysis published 1 week ago covering proposed CSR regulatory amendments in India, including the role of the Social Stock Exchange in structuring development partnerships.",
       "publish_date": "Recent"
     },
     {
-      "title": "Your Gateway to CSR Partnerships",
-      "url": "https://csrprojects.in/",
+      "title": "Latest Corporate Law & Regulatory Updates 2026 — MCA, SEBI, RBI, NCLT | corplawupdates.in",
+      "url": "https://www.corplawupdates.in/updates",
       "type": "news",
-      "context_summary": "CSR fails to address the needs of India's most underserved populations, with funding decisions based on legacy projects rather than data-driven evidence.",
+      "context_summary": "A daily-updated regulatory news hub covering MCA circulars, SEBI notifications, RBI guidelines, and IBC updates relevant to non-profit compliance in India, updated 2 days ago.",
       "publish_date": "Recent"
     },
     {
-      "title": "Your Complete Guide to CSR Project Partners in India: Funding, Eligibility, CSR-1 Registration",
-      "url": "https://ngoexperts.com/blogs/csr-project-partners-in-india",
+      "title": "India-UK FTA: Pharma Industry Flags Regulatory Priorities Ahead of July 15 Rollout | Economic Times",
+      "url": "https://economictimes.indiatimes.com/topic/regulatory-compliance-in-india",
       "type": "news",
-      "context_summary": "A complete guide to CSR project partners in India, covering CSR funding companies, eligibility, CSR-1 registration.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "CSR Projects India, Companies and CSR, NGO partners, CSR funding India",
-      "url": "https://csrbox.org/index.php",
-      "type": "news",
-      "context_summary": "India's CSR impact platform for CSR project ideas, proposals, innovative solutions, and partnerships.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "India Nonprofit Report - Kearney",
-      "url": "https://www.kearney.com/industry/public-sector/article/india-nonprofit-report",
-      "type": "news",
-      "context_summary": "India's NGO sector is dynamic and multifaceted, with organizations pursuing distinct yet interconnected paths.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "Dasra | Research & Insights Hub | India Nonprofit Report 2026: State of the Sector and Emerging Frontiers",
-      "url": "https://dasra.org/individual-resources/india-nonprofit-report-2026-state-of-the-sector-and-emerging-frontiers",
-      "type": "news",
-      "context_summary": "India's nonprofit sector, comprising 515,000+ registered organizations, 16 million employees, and INR 11.3 trillion deployed in FY24.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "Can India's ₹11 trillion non-profit economy reach the places that need it most? - Mint",
-      "url": "https://www.livemint.com/news/india/india-non-profits-ngo-funding-india-11776172719571.html",
-      "type": "news",
-      "context_summary": "India's non-profit sector contributes 3.8% of GDP, but funding varies widely by geography.",
+      "context_summary": "A recent article from 1 day ago reporting on India-UK Free Trade Agreement regulatory priorities, with implications for compliance-sensitive sectors including non-profits and CSR-funded health programmes.",
       "publish_date": "Recent"
     }
   ]
