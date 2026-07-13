@@ -1,12 +1,12 @@
 """Run the complete Impact Weaver discovery -> extraction -> rerank pipeline.
 
 Flow:
-1. Call the ReAct discovery node (`ReAct_Node/agent.py`).
+1. Call the ReAct discovery node (`ReAct_Node/discovery_agent.py`).
 2. Parse its JSON output and collect each discovered URL with its `type`.
-3. Pass all `{url, type}` records into `Extraction_Node/extract_1.2.py`.
+3. Pass all `{url, type}` records into `Extraction_Node/extraction_node.py`.
 4. Save the combined extraction output to
-   `Extraction_Node/Extract_Node_Output_Urls.json`.
-5. Rerank the extracted items with `Rerank_Node/rerank_2.py`.
+   `Extraction_Node/extracted_items.json`.
+5. Rerank the extracted items with `Rerank_Node/rerank_node.py`.
 """
 
 from __future__ import annotations
@@ -24,13 +24,12 @@ ROOT_DIR = Path(__file__).resolve().parent
 REACT_DIR = ROOT_DIR / "ReAct_Node"
 EXTRACTION_DIR = ROOT_DIR / "Extraction_Node"
 RERANK_DIR = ROOT_DIR / "Rerank_Node"
-AGENT_MODULE_PATH = REACT_DIR / "agent.py"
-LEGACY_AGENT_MODULE_PATH = REACT_DIR / "agents.py"
-EXTRACT_MODULE_PATH = EXTRACTION_DIR / "extract_1.2.py"
-RERANK_MODULE_PATH = RERANK_DIR / "rerank_2.py"
-AGENT_OUTPUT_FILE = REACT_DIR / "React_Node_Output_Urls.json"
-EXTRACT_OUTPUT_FILE = EXTRACTION_DIR / "Extract_Node_Output_Urls.json"
-RERANK_OUTPUT_FILE = RERANK_DIR / "reranked_output.json"
+AGENT_MODULE_PATH = REACT_DIR / "discovery_agent.py"
+EXTRACT_MODULE_PATH = EXTRACTION_DIR / "extraction_node.py"
+RERANK_MODULE_PATH = RERANK_DIR / "rerank_node.py"
+AGENT_OUTPUT_FILE = REACT_DIR / "discovered_links.json"
+EXTRACT_OUTPUT_FILE = EXTRACTION_DIR / "extracted_items.json"
+RERANK_OUTPUT_FILE = RERANK_DIR / "reranked_items.json"
 
 
 def _load_module(module_name: str, module_path: Path):
@@ -67,11 +66,10 @@ def _load_json(path: Path) -> Dict[str, Any]:
 
 
 def run_agent(master_query: Optional[str], output_path: Path) -> Dict[str, Any]:
-    module_path = AGENT_MODULE_PATH if AGENT_MODULE_PATH.exists() else LEGACY_AGENT_MODULE_PATH
-    agent_module = _load_module("impact_weaver_agent", module_path)
+    agent_module = _load_module("impact_weaver_agents", AGENT_MODULE_PATH)
 
     if not hasattr(agent_module, "run_react_discovery"):
-        raise AttributeError(f"{module_path} must expose run_react_discovery().")
+        raise AttributeError(f"{AGENT_MODULE_PATH} must expose run_react_discovery().")
 
     kwargs = {"output_path": output_path}
     if master_query:
@@ -88,11 +86,11 @@ def run_agent(master_query: Optional[str], output_path: Path) -> Dict[str, Any]:
 
 
 def load_extraction_module():
-    return _load_module("impact_weaver_extract_1_2", EXTRACT_MODULE_PATH)
+    return _load_module("impact_weaver_extraction_node", EXTRACT_MODULE_PATH)
 
 
 def load_rerank_module():
-    return _load_module("impact_weaver_rerank_2", RERANK_MODULE_PATH)
+    return _load_module("impact_weaver_rerank_node", RERANK_MODULE_PATH)
 
 
 def parse_agent_links(agent_payload: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -134,9 +132,9 @@ async def run_extraction(
 
 
 def _prepare_extracted_data_for_rerank(extracted_data: Dict[str, Any]) -> Dict[str, Any]:
-    """Adapt extraction output to rerank_2.py's current schema.
+    """Adapt extraction output to the reranker schema.
 
-    extract_1.2.py emits `publisher` for news records, while rerank_2.py still
+    extraction_node.py emits `publisher` for news records, while rerank_node.py still
     names that field `source`. Keep the saved extraction file unchanged and add
     `source` only to the in-memory copy passed to reranking.
     """
@@ -276,7 +274,7 @@ def parse_args() -> argparse.Namespace:
         "--skip_extract",
         dest="skip_extract",
         action="store_true",
-        help="Use the saved extraction JSON and run only rerank_2.py.",
+        help="Use the saved extraction JSON and run only the rerank node.",
     )
     parser.add_argument(
         "--agent-output",

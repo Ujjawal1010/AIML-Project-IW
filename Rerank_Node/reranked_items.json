@@ -1,0 +1,72 @@
+{
+  "query": "renewable energy grants and funding opportunities for startups",
+  "items": [
+    {
+      "category": "news",
+      "title": "Ministry of Corporate Affairs Introduces New Web-Based CSR-1 Registration Process for NGOs Seeking Corporate Funding",
+      "summary": "Since July 2025, the Ministry of Corporate Affairs has introduced a new web-based CSR-1 registration process, marking a significant regulatory update for NGOs seeking Corporate Social Responsibility (CSR) funding in India. The article outlines a comprehensive 7-step roadmap for NGOs to secure CSR funding in 2026, requiring organizations to have CSR-1 registration (mandatory since April 2021), 12A and 80G certifications, NGO Darpan registration, and a minimum of 3 years of operational track record. Key CSR funding areas include education (₹2,107 crores), healthcare (₹1,847 crores), rural development (₹1,654 crores), and emerging areas like sports development (₹526 crores) and heritage preservation (₹441 crores). The National CSR eXchange Portal (csrxchange.gov.in) and GetCSRGrant.in serve as primary gateways for CSR opportunities. Administrative costs can cover up to 5% of total grants, and unspent CSR funds must be returned or transferred to government-specified funds within the financial year. This regulatory framework is critical for Indian NGOs as it streamlines the CSR funding application process and provides clear guidelines for accessing corporate partnerships and social development funding.",
+      "published_date": "Recent",
+      "source": "NGO Experts",
+      "url": "https://ngoexperts.com/blogs/csr-project-partners-in-india",
+      "rank": 1,
+      "final_score": 0.469087,
+      "score_breakdown": {
+        "bm25": 0.4122959277475887,
+        "bi_encoder": 0.6611691415309906,
+        "cross_encoder": 4.6002328618358725e-05,
+        "recency": 0.5,
+        "completeness": 1.0,
+        "grant_deadline": null,
+        "grant_amount": null,
+        "grant_eligibility_match": null,
+        "source_credibility": 0.5
+      }
+    },
+    {
+      "category": "grant",
+      "title": "2025 Newly Announced Grant Opportunities for India",
+      "description": "A curated eBook offering a comprehensive list of active funding calls across key sectors including education, environmental action, health, and tech innovation. Provides direct access to opportunities available for NGOs, research projects, and social initiatives in India.",
+      "funding_amount": null,
+      "eligibility": "NGOs, research projects, and social initiatives in India",
+      "start_date": "June 2025",
+      "end_date": null,
+      "application_mode": "online",
+      "application_url": "https://ebooks.fundsforngospremium.com/2025-newly-announced-grant-opportunities-for-india/",
+      "rank": 2,
+      "final_score": 0.448835,
+      "score_breakdown": {
+        "bm25": 1.0,
+        "bi_encoder": 0.698841780424118,
+        "cross_encoder": 0.06221728734719196,
+        "recency": 0.010389790037927822,
+        "completeness": 0.7142857142857143,
+        "grant_deadline": null,
+        "grant_amount": null,
+        "grant_eligibility_match": 0.0,
+        "source_credibility": null
+      }
+    }
+  ],
+  "total_candidates": 12,
+  "returned_count": 2,
+  "top_fraction": 0.1,
+  "fusion_method": "weighted_sum",
+  "grant_weights": {
+    "bm25": 0.15,
+    "bi_encoder": 0.15,
+    "cross_encoder": 0.15,
+    "recency": 0.1,
+    "completeness": 0.1,
+    "grant_deadline": 0.15,
+    "grant_amount": 0.1,
+    "grant_eligibility_match": 0.1
+  },
+  "news_weights": {
+    "bm25": 0.15,
+    "bi_encoder": 0.2,
+    "cross_encoder": 0.2,
+    "recency": 0.25,
+    "completeness": 0.1,
+    "source_credibility": 0.1
+  }
+}

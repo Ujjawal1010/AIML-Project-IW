@@ -1,6 +1,6 @@
 """Download reranker models into the project-local cache.
 
-Run this once before production/runtime execution so `rerank_2.py` can load
+Run this once before production/runtime execution so `rerank_node.py` can load
 models from disk instead of contacting Hugging Face.
 """
 
@@ -30,7 +30,7 @@ def _save_sentence_transformer(model, output_dir: Path) -> None:
     raise TypeError(f"Model object {type(model).__name__} does not expose save/save_pretrained.")
 
 
-def download_models(
+def download_rerank_models(
         cache_dir: Path,
         bi_encoder_model: str,
         cross_encoder_model: str,
@@ -89,7 +89,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    manifest = download_models(
+    manifest = download_rerank_models(
         cache_dir=Path(args.cache_dir),
         bi_encoder_model=args.bi_encoder_model,
         cross_encoder_model=args.cross_encoder_model,

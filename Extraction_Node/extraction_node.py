@@ -1,7 +1,7 @@
 
 """
-extract.py
-==========
+extraction_node.py
+==================
 Extract structured JSON data from a webpage using Crawl4AI's LLM-based
 extraction strategy (`LLMExtractionStrategy`).
 
@@ -19,14 +19,15 @@ are used — just the plain LLM extraction flow described in the docs:
     6. Optionally print token usage with `llm_strategy.show_usage()`
 
 Before running:
-    pip install -U crawl4ai
+    pip install -r requirements.txt
     crawl4ai-setup                     # installs/configures the headless browser
-    export OPENAI_API_KEY="sk-..."     # or whichever provider you use
+    $env:LITELLM_API_KEY="..."         # or put it in the project .env file
+    $env:LITELLM_BASE_URL="https://llm.impactweaver.com"
 
 Usage:
-    python extract.py "https://example.com/products" \
-        --instruction "Extract all product names and prices" \
-        --provider "openai/gpt-4o-mini"
+    python Extraction_Node/extraction_node.py "https://example.com/article" \
+        --type news \
+        --provider "litellm_proxy/lite"
 """
 
 import os
@@ -185,7 +186,7 @@ class NewsExtractionResult(BaseModel):
     )
 
 
-OUTPUT_FILE = Path(__file__).parent / "Extract_Node_Output_Urls.json"
+OUTPUT_FILE = Path(__file__).parent / "extracted_items.json"
 
 DEFAULT_EXTRACTION_INSTRUCTION = (
     "Extract all relevant items from the page content as structured JSON. "
@@ -548,7 +549,7 @@ def _item_from_result(source_link: Dict[str, Any], extraction_result: dict) -> d
 
 async def extract_link(
         source_link: Dict[str, Any],
-        provider: str = "groq/llama-3.3-70b-versatile",
+        provider: str = "litellm_proxy/lite",
         input_format: str = "markdown",
         chunk_token_threshold: int = 1200,
         overlap_rate: float = 0.1,
@@ -583,7 +584,7 @@ async def extract_link(
 async def extract_many_from_links(
         source_links: Sequence[Dict[str, Any]],
         output_path: Union[str, Path] = OUTPUT_FILE,
-        provider: str = "groq/llama-3.3-70b-versatile",
+        provider: str = "litellm_proxy/lite",
         input_format: str = "markdown",
         chunk_token_threshold: int = 1200,
         overlap_rate: float = 0.1,
@@ -693,8 +694,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--provider",
-        default="groq/llama-3.3-70b-versatile",
-        help='LLM provider string, e.g. "groq/llama-3.3-70b-versatile"',
+        default="litellm_proxy/lite",
+        help='LLM provider string, e.g. "litellm_proxy/lite"',
     )
     parser.add_argument(
         "--input-format",

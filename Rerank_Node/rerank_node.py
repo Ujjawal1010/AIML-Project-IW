@@ -1,17 +1,17 @@
 """
-rerank.py
-=========
-A hybrid reranking node for the item list produced by extract.py's (v1.2)
+rerank_node.py
+==============
+A hybrid reranking node for the item list produced by the extraction node's
 discriminated-union `LLMExtractionStrategy` pipeline (see GrantItem /
 NewsItem / ExtractedItem / ExtractionResult there).
 
-This is meant to be dropped in immediately AFTER extract.py in a pipeline:
+This is meant to be dropped in immediately AFTER extraction in a pipeline:
 
-    extract.py --url--> ExtractionResult (JSON) --query--> rerank.py --> RerankedResult (JSON)
+    extraction_node.py --url--> ExtractionResult (JSON) --query--> rerank_node.py --> RerankedResult (JSON)
 
 WHY THIS VERSION IS DIFFERENT FROM A GENERIC RERANKER
 ----------------------------------------------------------------------------
-extract.py v1.2 already stopped pretending grants and news share one shape
+The extraction node already stopped pretending grants and news share one shape
 (it split `ExtractedItem` into `GrantItem` / `NewsItem` via a discriminated
 union). This reranker takes that one step further: *ranking* a grant and a
 ranking a news item are different judgment tasks, not the same scoring
@@ -75,7 +75,7 @@ News-exclusive:
 
 RECENCY IS CATEGORY-AWARE
 ----------------------------------------------------------------------------
-extract.py v1.2 gives news items a real `published_date` field and grants a
+The extraction node gives news items a real `published_date` field and grants a
 real `start_date` (applications-open date) field — no more overloading one
 date field across categories the way the old flat schema did. This reranker
 uses:
@@ -117,17 +117,17 @@ for its Pydantic schemas alone never requires a GPU or a multi-GB
 USAGE
 ----------------------------------------------------------------------------
     # As a library:
-    from rerank import RerankerNode, RerankConfig
+    from rerank_node import RerankerNode, RerankConfig
     node = RerankerNode(RerankConfig(top_fraction=0.10))
     result = node.rerank(extraction_result_dict, query="renewable energy grants for startups")
 
     # As a pipeline "node" (e.g. inside a LangGraph-style state dict):
-    from rerank import rerank_node
+    from rerank_node import rerank_node
     state = rerank_node(state, query=state["query"])
 
     # From the command line:
-    python rerank.py extracted_output.json --query "renewable energy grants" --top-fraction 0.1
-    python rerank.py --demo   # smoke-test on a small built-in synthetic dataset
+    python rerank_node.py extracted_items.json --query "renewable energy grants" --top-fraction 0.1
+    python rerank_node.py --demo   # smoke-test on a small built-in synthetic dataset
 """
 
 from __future__ import annotations
@@ -169,16 +169,14 @@ except ImportError:
 
 
 # ---------------------------------------------------------------------------
-# 1. INPUT SCHEMA — a literal copy of extract.py v1.2's GrantItem / NewsItem
+# 1. INPUT SCHEMA - a local copy of extraction_node.py's GrantItem / NewsItem
 #    / ExtractedItem / ExtractionResult, so this file can be dropped anywhere
-#    and run standalone. If both files live in the same project/package,
-#    prefer `from extract import GrantItem, NewsItem, ExtractedItem,
-#    ExtractionResult` instead, so the two schemas can never drift apart.
+#    and run standalone.
 #
 #    NOTE: a few fields below (e.g. GrantItem.description, GrantItem.start_date,
 #    NewsItem.summary/published_date/source/url) are typed `str` with a
 #    `None` default in the source file — a pre-existing quirk of
-#    extract_1_2.py, not something introduced here. Pydantic v2 doesn't
+#    extraction_node.py, not something introduced here. Pydantic v2 doesn't
 #    validate defaults unless asked to, so this doesn't error, but it does
 #    mean these fields can genuinely come back `None` at runtime despite the
 #    `str` annotation. Every helper below treats them defensively (falsy
@@ -211,7 +209,7 @@ ExtractedItem = Union[GrantItem, NewsItem],Field(discriminator="category")
 
 
 class ExtractionResult(BaseModel):
-    """Top-level container matching extract.py's output: `{"items": [...]}`."""
+    """Top-level container matching extraction_node.py's output: `{"items": [...]}`."""
     items: List[Union[GrantItem, NewsItem]] = Field(default_factory=list)
 
 
@@ -720,7 +718,7 @@ NEWS_OPTIONAL_FIELDS = ["summary", "published_date", "source", "url"]
 
 class RerankerNode:
     """
-    Reranks the item list from extract.py's ExtractionResult against a
+    Reranks the item list from the extraction node's ExtractionResult against a
     query, using category-aware signal sets described in the module
     docstring.
 
@@ -734,7 +732,7 @@ class RerankerNode:
         self._bi_encoder = None     # lazy-loaded sentence_transformers.SentenceTransformer
         self._cross_encoder = None  # lazy-loaded sentence_transformers.CrossEncoder
 
-    # -- lazy model loading, so `import rerank` alone never needs torch ------
+    # -- lazy model loading, so `import rerank_node` alone never needs torch -
     def _resolve_model_location(self, model_name: str, cache_name: str) -> str:
         local_path = Path(self.config.model_cache_dir).expanduser() / cache_name
         if local_path.exists() and any(local_path.iterdir()):
@@ -743,7 +741,7 @@ class RerankerNode:
             return model_name
         raise FileNotFoundError(
             f"Predownloaded model not found at {local_path}. "
-            "Run `python Rerank_Node/download_models.py` once, or pass "
+            "Run `python Rerank_Node/download_rerank_models.py` once, or pass "
             "`--allow-remote-model-downloads` to permit Hugging Face downloads at runtime."
         )
 
@@ -1080,7 +1078,7 @@ def rerank_node(state: dict, query: Optional[str] = None, config: Optional[Reran
     Thin adapter so this module can be dropped into a graph/pipeline (e.g. a
     LangGraph-style step) that threads a shared `state` dict between nodes.
 
-    Expects  : state["extracted_data"] == the dict extract.py produced
+    Expects  : state["extracted_data"] == the dict extraction_node.py produced
                (`{"items": [...]}`), and a query via the `query` arg or
                state["query"].
     Returns  : `state` with an added state["reranked_data"] key (the
@@ -1169,9 +1167,9 @@ def _demo_data() -> dict:
 # ---------------------------------------------------------------------------
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        description="Rerank extract.py's JSON output with a hybrid, category-aware BM25 + bi-encoder + cross-encoder pipeline."
+        description="Rerank extraction_node.py's JSON output with a hybrid, category-aware BM25 + bi-encoder + cross-encoder pipeline."
     )
-    p.add_argument("input", nargs="?", default=None, help="Path to the extracted_output.json produced by extract.py")
+    p.add_argument("input", nargs="?", default=None, help="Path to extracted_items.json produced by extraction_node.py")
     p.add_argument("--demo", action="store_true", help="Ignore `input` and rerank a small built-in synthetic dataset instead")
     p.add_argument("--query", default="renewable energy grants and funding opportunities for startups",
                    help="The query/interest to rank items against")
@@ -1182,7 +1180,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--model-cache-dir", default=str(DEFAULT_MODEL_CACHE_DIR), help="Directory containing predownloaded reranker models")
     p.add_argument("--allow-remote-model-downloads", action="store_true", help="Allow runtime Hugging Face downloads if local models are missing")
     p.add_argument("--no-semantic-rerank", action="store_true", help="Skip bi/cross-encoder scoring entirely")
-    p.add_argument("--output", default="reranked_output.json")
+    p.add_argument("--output", default="reranked_items.json")
     return p.parse_args()
 
 
@@ -1229,4 +1227,4 @@ if __name__ == "__main__":
 # - A learned fusion layer (e.g. logistic regression over the same signals)
 #   once click/apply/read feedback is available, instead of hand-set weights.
 # - A third category profile (e.g. "event") following the same pattern, if
-#   extract.py's schema grows a third member of the discriminated union.
+#   extraction_node.py's schema grows a third member of the discriminated union.

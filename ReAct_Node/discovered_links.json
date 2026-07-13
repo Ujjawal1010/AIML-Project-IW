@@ -1,0 +1,102 @@
+{
+  "valid_links": [
+    {
+      "title": "Open Grants — India CSR Navigator",
+      "url": "https://india-csr-navigator.vercel.app/grants",
+      "type": "grant",
+      "context_summary": "Active funding opportunities for Indian NGOs and social enterprises, updated weekly.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Latest Grants and Resources in India - fundsforNGOs",
+      "url": "https://www2.fundsforngos.org/tag/india/",
+      "type": "grant",
+      "context_summary": "View the latest grants and resources for NGOs, companies, startups, and individuals in India.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "2025 Newly Announced Grant Opportunities for India",
+      "url": "https://www2.fundsforngos.org/premium-resources/2025-newly-announced-grant-opportunities-for-india/",
+      "type": "grant",
+      "context_summary": "A curated list of active funding calls across key sectors for NGOs, research projects, or social initiatives in India.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Top 10 CSR Grants in India (2025)",
+      "url": "https://www.builtxsdc.com/blog/top-10-csr-grants-in-india-2025",
+      "type": "grant",
+      "context_summary": "Expanding CSR landscape in India, with PSU giants and tech leaders opening structured grant windows for NGOs, startups, and institutions.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Requests for Proposals and Tenders - devnetjobsindia.org",
+      "url": "https://www.devnetjobsindia.org/rfp_assignments.aspx",
+      "type": "grant",
+      "context_summary": "EoI for empanelment of NGOs/CSOs/non-profit/not-for-profit organizations by Small Industries Development Bank of India (SIDBI).",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Grants Funds for NGOs List India | AndPurpose",
+      "url": "https://andpurpose.world/grants/",
+      "type": "grant",
+      "context_summary": "Access a curated list of funds, fellowships, grants for NGOs in India.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Funds for Indian NGOs | NGO Database India |Funds for NGOs",
+      "url": "https://ngoportal.org/",
+      "type": "grant",
+      "context_summary": "Explore funds for Indian NGOs, NGO database India, CSR funding, government grants.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Partnership Models for CSR Between Companies and NGOs in India Across Sectors and Geographies",
+      "url": "https://responsenet.org/partnership-models-for-csr-between-companies-and-ngos-in-india-across-sectors-and-geographies/",
+      "type": "news",
+      "context_summary": "Innovative partnership models between companies and NGOs in India.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Your Gateway to CSR Partnerships",
+      "url": "https://csrprojects.in/",
+      "type": "news",
+      "context_summary": "CSR fails to address the needs of India's most underserved populations, with funding decisions based on legacy projects rather than data-driven evidence.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Your Complete Guide to CSR Project Partners in India: Funding, Eligibility, CSR-1 Registration",
+      "url": "https://ngoexperts.com/blogs/csr-project-partners-in-india",
+      "type": "news",
+      "context_summary": "A complete guide to CSR project partners in India, covering CSR funding companies, eligibility, CSR-1 registration.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "CSR Projects India, Companies and CSR, NGO partners, CSR funding India",
+      "url": "https://csrbox.org/index.php",
+      "type": "news",
+      "context_summary": "India's CSR impact platform for CSR project ideas, proposals, innovative solutions, and partnerships.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "India Nonprofit Report - Kearney",
+      "url": "https://www.kearney.com/industry/public-sector/article/india-nonprofit-report",
+      "type": "news",
+      "context_summary": "India's NGO sector is dynamic and multifaceted, with organizations pursuing distinct yet interconnected paths.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Dasra | Research & Insights Hub | India Nonprofit Report 2026: State of the Sector and Emerging Frontiers",
+      "url": "https://dasra.org/individual-resources/india-nonprofit-report-2026-state-of-the-sector-and-emerging-frontiers",
+      "type": "news",
+      "context_summary": "India's nonprofit sector, comprising 515,000+ registered organizations, 16 million employees, and INR 11.3 trillion deployed in FY24.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Can India's ₹11 trillion non-profit economy reach the places that need it most? - Mint",
+      "url": "https://www.livemint.com/news/india/india-non-profits-ngo-funding-india-11776172719571.html",
+      "type": "news",
+      "context_summary": "India's non-profit sector contributes 3.8% of GDP, but funding varies widely by geography.",
+      "publish_date": "Recent"
+    }
+  ]
+}
