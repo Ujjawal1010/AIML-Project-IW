@@ -1,7 +1,7 @@
 
 """
-extract.py
-==========
+extraction_node.py
+==================
 Extract structured JSON data from a webpage using Crawl4AI's LLM-based
 extraction strategy (`LLMExtractionStrategy`).
 
@@ -19,14 +19,15 @@ are used — just the plain LLM extraction flow described in the docs:
     6. Optionally print token usage with `llm_strategy.show_usage()`
 
 Before running:
-    pip install -U crawl4ai
+    pip install -r requirements.txt
     crawl4ai-setup                     # installs/configures the headless browser
-    export OPENAI_API_KEY="sk-..."     # or whichever provider you use
+    $env:LITELLM_API_KEY="..."         # or put it in the project .env file
+    $env:LITELLM_BASE_URL="https://llm.impactweaver.com"
 
 Usage:
-    python extract.py "https://example.com/products" \
-        --instruction "Extract all product names and prices" \
-        --provider "openai/gpt-4o-mini"
+    python Extraction_Node/extraction_node.py "https://example.com/article" \
+        --type news \
+        --provider "litellm_proxy/lite"
 """
 
 import os
@@ -37,6 +38,12 @@ from pathlib import Path
 from typing import Annotated, Any, Dict, List, Literal, Optional, Sequence, Union
 
 from pydantic import BaseModel, Field
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 try:
     from crawl4ai import (
@@ -179,7 +186,7 @@ class NewsExtractionResult(BaseModel):
     )
 
 
-OUTPUT_FILE = Path(__file__).parent / "Extract_Node_Output_Urls.json"
+OUTPUT_FILE = Path(__file__).parent / "extracted_items.json"
 
 DEFAULT_EXTRACTION_INSTRUCTION = (
     "Extract all relevant items from the page content as structured JSON. "
@@ -239,15 +246,24 @@ def _schema_for_type(link_type: Optional[str]) -> dict:
     return ExtractionResult.model_json_schema()
 
 
-# def _api_token_for_provider(provider: str) -> Optional[str]:
-#     provider_name = provider.split("/", 1)[0].lower()
-#     if provider_name == "groq":
-#         return os.getenv("GROQ_API_KEY")
-#     if provider_name == "openai":
-#         return os.getenv("OPENAI_API_KEY")
-#     if provider_name == "litellm_proxy":
-#         return os.getenv("LITELLM_API_KEY")
-#     return os.getenv("LITELLM_API_KEY")
+def _api_token_for_provider(provider: str) -> Optional[str]:
+    provider_name = provider.split("/", 1)[0].lower()
+    if provider_name == "litellm_proxy":
+        return os.getenv("LITELLM_API_KEY")
+    if provider_name == "groq":
+        return os.getenv("GROQ_API_KEY")
+    if provider_name == "openai":
+        return os.getenv("OPENAI_API_KEY")
+    if provider_name == "anthropic":
+        return os.getenv("ANTHROPIC_API_KEY")
+    return os.getenv("LITELLM_API_KEY") or os.getenv("GROQ_API_KEY") or os.getenv("OPENAI_API_KEY")
+
+
+def _base_url_for_provider(provider: str) -> Optional[str]:
+    provider_name = provider.split("/", 1)[0].lower()
+    if provider_name == "litellm_proxy":
+        return os.getenv("LITELLM_BASE_URL")
+    return os.getenv("LLM_BASE_URL")
 
 
 def _raw_items_from_extracted_data(data: Any) -> List[dict]:
@@ -442,11 +458,22 @@ async def extract_from_url(
     # -- 2a. Configure the LLM provider (provider-agnostic via LiteLLM) -----
     # Format is "<provider>/<model_name>", e.g. "openai/gpt-4o-mini",
     # "ollama/llama2", "anthropic/claude-3-5-sonnet-latest", etc.
-    llm_config = LLMConfig(
-        provider=provider,
-        api_token= "sk-s-p36D4N5fvrF7cSekbZMg",
-        base_url="https://llm.impactweaver.com",    
-    )
+    api_token = _api_token_for_provider(provider)
+    if not api_token:
+        raise EnvironmentError(
+            f"Missing API key for provider {provider!r}. Set LITELLM_API_KEY "
+            "for litellm_proxy, GROQ_API_KEY for Groq, or OPENAI_API_KEY for OpenAI."
+        )
+
+    llm_config_kwargs = {
+        "provider": provider,
+        "api_token": api_token,
+    }
+    base_url = _base_url_for_provider(provider)
+    if base_url:
+        llm_config_kwargs["base_url"] = base_url
+
+    llm_config = LLMConfig(**llm_config_kwargs)
 
     # -- 2b. Build the LLM extraction strategy -------------------------------
     llm_strategy = LLMExtractionStrategy(
@@ -522,7 +549,7 @@ def _item_from_result(source_link: Dict[str, Any], extraction_result: dict) -> d
 
 async def extract_link(
         source_link: Dict[str, Any],
-        provider: str = "groq/llama-3.3-70b-versatile",
+        provider: str = "litellm_proxy/lite",
         input_format: str = "markdown",
         chunk_token_threshold: int = 1200,
         overlap_rate: float = 0.1,
@@ -557,7 +584,7 @@ async def extract_link(
 async def extract_many_from_links(
         source_links: Sequence[Dict[str, Any]],
         output_path: Union[str, Path] = OUTPUT_FILE,
-        provider: str = "groq/llama-3.3-70b-versatile",
+        provider: str = "litellm_proxy/lite",
         input_format: str = "markdown",
         chunk_token_threshold: int = 1200,
         overlap_rate: float = 0.1,
@@ -667,8 +694,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--provider",
-        default="groq/llama-3.3-70b-versatile",
-        help='LLM provider string, e.g. "groq/llama-3.3-70b-versatile"',
+        default="litellm_proxy/lite",
+        help='LLM provider string, e.g. "litellm_proxy/lite"',
     )
     parser.add_argument(
         "--input-format",

@@ -71,7 +71,7 @@ DEFAULT_MASTER_QUERY = (
     "Extract and compile a comprehensive list of all specific, actionable URLs found."
 )
 
-OUTPUT_FILE = Path(__file__).parent / "React_Node_Output_Urls.json"
+OUTPUT_FILE = Path(__file__).parent / "discovered_links.json"
 
 
 def run_react_discovery(
