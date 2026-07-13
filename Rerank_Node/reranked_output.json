@@ -2,38 +2,50 @@
   "query": "renewable energy grants and funding opportunities for startups",
   "items": [
     {
-      "title": "STDF Project Preparation Grants (PPG) for SPS and Market Access",
-      "description": "Grants from the Standards and Trade Development Facility (STDF) to help organizations assess, design, and prepare technically sound project proposals that strengthen sanitary and phytosanitary (SPS) systems and improve market access; funds can cover SPS capacity evaluations, feasibility studies, or full project-proposal development.",
       "category": "grant",
-      "start_date": null,
-      "end_date": "2026-08-01",
-      "application_mode": "online",
-      "application_url": "https://www.standardsfacility.org/project/apply",
-      "value": null,
+      "title": "National CSR eXchange Portal",
+      "description": "A government portal for CSR exchange and funding opportunities in India.",
+      "funding_amount": null,
+      "eligibility": null,
+      "start_date": "",
+      "end_date": null,
+      "application_mode": null,
+      "application_url": "https://csrxchange.gov.in/Frontend/new_request_proposal_list",
       "rank": 1,
-      "final_score": 0.646413,
+      "final_score": 0.485481,
       "score_breakdown": {
         "bm25": 1.0,
-        "bi_encoder": 0.7119336277246475,
-        "cross_encoder": 0.0001976599546949086,
+        "bi_encoder": 0.579620324075222,
+        "cross_encoder": 0.0003230882334956006,
         "recency": 0.5,
-        "completeness": 0.6666666666666666,
-        "grant_deadline": 0.9996781458028323,
-        "grant_amount": null
+        "completeness": 0.2857142857142857,
+        "grant_deadline": null,
+        "grant_amount": null,
+        "grant_eligibility_match": null,
+        "source_credibility": null
       }
     }
   ],
-  "total_candidates": 5,
+  "total_candidates": 3,
   "returned_count": 1,
   "top_fraction": 0.1,
   "fusion_method": "weighted_sum",
-  "weights": {
-    "bm25": 0.14,
-    "bi_encoder": 0.14,
-    "cross_encoder": 0.14,
-    "recency": 0.14,
-    "completeness": 0.14,
-    "grant_deadline": 0.14,
-    "grant_amount": 0.14
+  "grant_weights": {
+    "bm25": 0.15,
+    "bi_encoder": 0.15,
+    "cross_encoder": 0.15,
+    "recency": 0.1,
+    "completeness": 0.1,
+    "grant_deadline": 0.15,
+    "grant_amount": 0.1,
+    "grant_eligibility_match": 0.1
+  },
+  "news_weights": {
+    "bm25": 0.15,
+    "bi_encoder": 0.2,
+    "cross_encoder": 0.2,
+    "recency": 0.25,
+    "completeness": 0.1,
+    "source_credibility": 0.1
   }
 }

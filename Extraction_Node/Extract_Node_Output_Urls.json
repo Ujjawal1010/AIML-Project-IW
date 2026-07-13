@@ -2,6 +2,17 @@
   "items": [
     {
       "category": "grant",
+      "title": "SBI Foundation's Platinum Jubilee Asha Scholarship Program 2025",
+      "description": "Scholarship program to support education for underprivileged students in India",
+      "funding_amount": "₹90 crore",
+      "eligibility": "Underprivileged students",
+      "start_date": null,
+      "end_date": null,
+      "application_mode": null,
+      "application_url": "https://ngofundings.org/csr/csr-funding-opportunities-for-ngos-in-india/"
+    },
+    {
+      "category": "grant",
       "title": "National Green Hydrogen Mission — Skilling, Upskilling and Reskilling Scheme",
       "description": "Funding for Centres of Excellence focused on skilling, upskilling and reskilling in the green hydrogen sector",
       "funding_amount": "Up to ₹1 crore per Centre of Excellence",
@@ -12,66 +23,26 @@
       "application_url": "https://india-csr-navigator.vercel.app/grants/mnre-green-hydrogen-skilling-2026"
     },
     {
-      "category": "news",
-      "title": "Second Edition Youth for Peace: UNESCO Intercultural Leadership Programme",
-      "summary": "UNESCO has launched the second edition of the Youth for Peace: UNESCO Intercultural Leadership Programme, a global leadership initiative supporting emerging leaders to promote peace, inclusion, and intercultural dialogue. The 2026 edition focuses on the impact of artificial intelligence on human connection. The program deadline is July 19, 2026. This initiative is significant for Indian NGOs and social-impact organizations as it provides opportunities for emerging leaders in India to participate in a prestigious international leadership program addressing critical contemporary issues like AI's role in fostering human connection and intercultural understanding. WWF-India has launched the Conservation Catalyst Programme (CCP) to support grassroot conservationists and organisations to conserve wildlife and habitat. The programme helps awardees become more effective, structured and empowered in their conservation efforts. The application deadline is 15-Jan-2025. This initiative is significant for Indian NGOs and conservation organizations working in the wildlife and habitat conservation sector, providing direct funding and capacity-building support to grassroots-level conservation actors in India. The United States Department of Health and Human Services is seeking applications for its Ending HIV as A Public Health Threat by Sustaining and Accelerating a Comprehensive HIV and TB Response in India. The program aims to support the National AIDS Control Program (NACP) in India. This funding opportunity has a deadline of 24-Feb-25 and is directly relevant to Indian NGOs and civil society organizations working in the health sector, particularly those focused on HIV/AIDS and tuberculosis prevention and treatment. The initiative represents significant international support for India's public health priorities and offers funding opportunities for organizations implementing HIV and TB response programs. The Bandhutva Program is an initiative designed to support and strengthen civil society organizations in India by promoting resilient and diverse civil society. The program offers financial support of up to Rs. 15 lakhs per year to eligible civil society organizations. This funding opportunity is significant for Indian NGOs and social-impact organizations seeking grants to strengthen their operations and expand their work in civil society development. This is an archive page from Funds for NGOs featuring multiple funding opportunities and grant calls relevant to India and Indian NGOs. The page aggregates various funding announcements including the Wellcome Snakebite Innovation Prize, community development grants, agricultural funding for low-emission practices, and other international funding opportunities. The page serves as a resource hub for NGOs and social-impact organizations seeking funding across sectors including innovation, community development, agriculture, technology, arts, and environmental initiatives. This matters for Indian NGOs as it provides centralized access to diverse funding sources from international organizations and foundations.",
-      "published_date": "Recent",
-      "publisher": "fundsforNGOs",
-      "url": "https://www2.fundsforngos.org/leadership/second-edition-youth-for-peace-unesco-intercultural-leadership-programme/"
-    },
-    {
       "category": "grant",
-      "title": "2025 Newly Announced Grant Opportunities for India",
-      "description": "A curated eBook offering a comprehensive list of active funding calls across key sectors in India including education, environmental action, health, and tech innovation. Provides direct access to opportunities that organizations can apply for.",
+      "title": "HCLTech Grant",
+      "description": "Grant opportunity by HCL Foundation",
       "funding_amount": null,
-      "eligibility": "NGOs, research projects, and social initiatives in India",
-      "start_date": "June 2025",
-      "end_date": null,
-      "application_mode": "online",
-      "application_url": "https://ebooks.fundsforngospremium.com/2025-newly-announced-grant-opportunities-for-india/"
-    },
-    {
-      "category": "grant",
-      "title": "FUJIFILM GFX Challenge Grant Program 2026",
-      "description": "Fully funded fellowship program for entrepreneurs",
-      "funding_amount": null,
-      "eligibility": "Entrepreneurs",
+      "eligibility": null,
       "start_date": null,
       "end_date": null,
       "application_mode": "online",
-      "application_url": "https://andpurpose.world/fujifilm-gfx-challenge-grant-program-2026-apply-now/"
+      "application_url": "https://www.hclfoundation.org/hcltech-grant/who-can-apply"
     },
     {
-      "category": "news",
-      "title": "India CSR Analysis Dashboard: Historical Trends, Sectoral Analysis, and Future Projections (2014-2024)",
-      "summary": "India's corporate social responsibility spending has grown significantly under the Companies Act 2013 mandate, reaching ₹29,987 Cr in FY 2023, representing a 198% increase from ₹10,065 Cr in 2014-15. Education leads sectoral allocation at ₹13,209 Cr (44%), followed by healthcare at ₹8,739 Cr (29%), with total CSR spending from 2014-2024 reaching ₹2.17 lakh crore across 51,966 projects in FY23. However, significant geographic imbalance exists with top 5 states receiving 70% of funds while North-Eastern states like Mizoram receive only ₹6.9 Cr. Non-PSU companies contribute 84% (₹25,189 Cr) versus PSU companies at 16% (₹4,798 Cr). Future projections indicate CSR spending will reach ₹60,000 Cr by 2030 with 100% growth, driven by ESG integration, digital transformation, and multi-stakeholder partnerships. Key challenges include geographic concentration, sectoral imbalance with livelihood enhancement receiving only ₹1,654 Cr, and limited transparency in fund allocation and impact measurement. The data underscores the need for more equitable distribution and improved accountability mechanisms in India's CSR ecosystem. ResponseNet, a humanitarian and development organization established in 2007, has outlined various partnership models for Corporate Social Responsibility (CSR) between companies and NGOs in India, including employee volunteering, joint ventures, cause-related marketing, grants and donations, knowledge and resource sharing, and advocacy campaigns. The organization emphasizes its proven track record of collaborating with over 283 companies and impacting 1.5 million beneficiaries across 20 states, 4 Union Territories, and 150+ districts. ResponseNet offers comprehensive CSR services including policy formulation, advisory, impact assessments, and social audits across diverse thematic areas such as poverty alleviation, economic empowerment, quality education, healthcare, WASH, women empowerment, and environmental sustainability. The organization operates across multiple Indian states and emphasizes a community-centric approach with focus on quality aid and micro-local impact, positioning itself as a strategic partner for companies seeking to implement effective CSR initiatives aligned with the Companies Act 2013 compliance requirements.",
-      "published_date": "Recent",
-      "publisher": "Responsenet",
-      "url": "https://responsenet.org/partnership-models-for-csr-between-companies-and-ngos-in-india-across-sectors-and-geographies/"
-    },
-    {
-      "category": "news",
-      "title": "Ministry of Corporate Affairs Introduces New Web-Based CSR-1 Registration Process for NGOs Seeking Corporate Funding",
-      "summary": "Since July 2025, the Ministry of Corporate Affairs has introduced a new web-based CSR-1 registration process, marking a significant regulatory update for NGOs seeking Corporate Social Responsibility (CSR) funding in India. The article outlines a comprehensive 7-step roadmap for NGOs to secure CSR funding in 2026, requiring organizations to have CSR-1 registration (mandatory since April 2021), 12A and 80G certifications, NGO Darpan registration, and a minimum of 3 years of operational track record. Key CSR funding areas include education (₹2,156 crores), healthcare (₹1,891 crores), rural development (₹1,456 crores), and emerging areas like sports development (₹526 crores) and heritage preservation (₹441 crores). The National CSR eXchange Portal (csrxchange.gov.in) and GetCSRGrant.in serve as primary gateways for CSR opportunities. Under 2025 rules, unspent CSR funds must be returned or transferred to government-specified CSR funds within the financial year, and administrative costs are capped at 5% of total grants. This regulatory framework is critical for Indian NGOs as it streamlines the CSR funding application process while establishing clearer compliance requirements and funding mechanisms for social-impact organizations.",
-      "published_date": "Recent",
-      "publisher": "NGO Experts",
-      "url": "https://ngoexperts.com/blogs/csr-project-partners-in-india"
-    },
-    {
-      "category": "news",
-      "title": "India's CSR Spending Projected to Triple to INR 1.2 Lakh Crores by FY 2035",
-      "summary": "India's Corporate Social Responsibility spending is expected to triple from the current level of approximately INR 35,000 crores to INR 1.2 lakh crores by FY 2035. This significant growth projection highlights the expanding role of CSR in India's social development landscape and underscores the increasing importance of efficient CSR collaboration platforms. The projection has major implications for NGOs and social impact organizations, as it indicates substantially increased funding opportunities for development sectors. This growth trajectory emphasizes the need for transparent, credible partnerships between companies and NGOs to ensure CSR funds are deployed effectively and reach underserved populations, particularly in aspirational districts and underrepresented states like Jharkhand, Chhattisgarh, Bihar, Odisha, Madhya Pradesh, and the Northeastern states.",
-      "published_date": "Recent",
-      "publisher": "CSR Projects",
-      "url": "https://csrprojects.in/"
-    },
-    {
-      "category": "news",
-      "title": "STUDDS Accessories CSR Drives Community Wellness at Faridabad Half Marathon 4.0",
-      "summary": "STUDDS Accessories has launched a CSR initiative focused on community wellness through the Faridabad Half Marathon 4.0 event. This initiative demonstrates corporate commitment to health and wellness promotion in the community, aligning with CSR objectives around health and social welfare. The event took place on June 24, 2026, and represents STUDDS Accessories' contribution to community engagement and wellness programs through sports and health-related activities. CSRBOX has released a new report titled 'The Digital Gamble' that addresses and shapes India's online gaming policy landscape. This report is significant for the social impact and CSR sector as it provides insights into policy frameworks around digital gaming in India, which has implications for corporate social responsibility initiatives, regulatory compliance, and stakeholder engagement in the rapidly growing online gaming sector.",
-      "published_date": "June 24, 2026",
-      "publisher": "CSRBOX",
-      "url": "https://csrbox.org/Impact/list-Stories"
+      "category": "grant",
+      "title": "National CSR eXchange Portal",
+      "description": "A government portal for CSR exchange and funding opportunities in India.",
+      "funding_amount": null,
+      "eligibility": null,
+      "start_date": null,
+      "end_date": null,
+      "application_mode": null,
+      "application_url": "https://csrxchange.gov.in/Frontend/new_request_proposal_list"
     }
   ]
 }

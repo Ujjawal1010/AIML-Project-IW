@@ -1,59 +1,31 @@
 {
   "valid_links": [
     {
-      "title": "India CSR Navigator Grants",
+      "title": "CSR Funding Opportunities for NGOs in India (2026 Guide)",
+      "url": "https://ngofundings.org/csr/csr-funding-opportunities-for-ngos-in-india/",
+      "type": "grant",
+      "context_summary": "A webpage providing information on CSR funding opportunities for NGOs in India.",
+      "publish_date": "Recent"
+    },
+    {
+      "title": "Open Grants — India CSR Navigator",
       "url": "https://india-csr-navigator.vercel.app/grants",
       "type": "grant",
-      "context_summary": "A website providing grants for Indian NGOs",
+      "context_summary": "A webpage listing open grants for NGOs in India.",
       "publish_date": "Recent"
     },
     {
-      "title": "Funds For NGOs India",
-      "url": "https://www2.fundsforngos.org/tag/india/",
-      "type": "news",
-      "context_summary": "A website providing news and grants for Indian NGOs",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "Newly Announced Grant Opportunities for India",
-      "url": "https://www2.fundsforngos.org/premium-resources/2025-newly-announced-grant-opportunities-for-india/",
+      "title": "CSR Projects India, Companies and CSR, NGO partners, CSR funding India",
+      "url": "https://csrbox.org/index.php/en/India-csr-project-proposals",
       "type": "grant",
-      "context_summary": "A webpage listing newly announced grant opportunities for India",
+      "context_summary": "A webpage providing information on CSR projects and funding opportunities in India.",
       "publish_date": "Recent"
     },
     {
-      "title": "AndPurpose Grants",
-      "url": "https://andpurpose.world/grants/",
+      "title": "National CSR eXchange Portal",
+      "url": "https://csrxchange.gov.in/Frontend/new_request_proposal_list",
       "type": "grant",
-      "context_summary": "A website providing grants for NGOs",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "Partnership Models for CSR between Companies and NGOs in India",
-      "url": "https://responsenet.org/partnership-models-for-csr-between-companies-and-ngos-in-india-across-sectors-and-geographies/",
-      "type": "news",
-      "context_summary": "An article about partnership models for CSR between companies and NGOs in India",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "CSR Project Partners in India",
-      "url": "https://ngoexperts.com/blogs/csr-project-partners-in-india",
-      "type": "news",
-      "context_summary": "A blog about CSR project partners in India",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "CSR Projects",
-      "url": "https://csrprojects.in/",
-      "type": "news",
-      "context_summary": "A website providing information on CSR projects",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "CSR Box",
-      "url": "https://csrbox.org/index.php",
-      "type": "news",
-      "context_summary": "A website providing information on CSR and NGOs in India",
+      "context_summary": "A government portal for CSR exchange and funding opportunities in India.",
       "publish_date": "Recent"
     }
   ]

@@ -39,6 +39,12 @@ from typing import Annotated, Any, Dict, List, Literal, Optional, Sequence, Unio
 from pydantic import BaseModel, Field
 
 try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
+try:
     from crawl4ai import (
         AsyncWebCrawler,
         BrowserConfig,
@@ -239,15 +245,24 @@ def _schema_for_type(link_type: Optional[str]) -> dict:
     return ExtractionResult.model_json_schema()
 
 
-# def _api_token_for_provider(provider: str) -> Optional[str]:
-#     provider_name = provider.split("/", 1)[0].lower()
-#     if provider_name == "groq":
-#         return os.getenv("GROQ_API_KEY")
-#     if provider_name == "openai":
-#         return os.getenv("OPENAI_API_KEY")
-#     if provider_name == "litellm_proxy":
-#         return os.getenv("LITELLM_API_KEY")
-#     return os.getenv("LITELLM_API_KEY")
+def _api_token_for_provider(provider: str) -> Optional[str]:
+    provider_name = provider.split("/", 1)[0].lower()
+    if provider_name == "litellm_proxy":
+        return os.getenv("LITELLM_API_KEY")
+    if provider_name == "groq":
+        return os.getenv("GROQ_API_KEY")
+    if provider_name == "openai":
+        return os.getenv("OPENAI_API_KEY")
+    if provider_name == "anthropic":
+        return os.getenv("ANTHROPIC_API_KEY")
+    return os.getenv("LITELLM_API_KEY") or os.getenv("GROQ_API_KEY") or os.getenv("OPENAI_API_KEY")
+
+
+def _base_url_for_provider(provider: str) -> Optional[str]:
+    provider_name = provider.split("/", 1)[0].lower()
+    if provider_name == "litellm_proxy":
+        return os.getenv("LITELLM_BASE_URL")
+    return os.getenv("LLM_BASE_URL")
 
 
 def _raw_items_from_extracted_data(data: Any) -> List[dict]:
@@ -442,11 +457,22 @@ async def extract_from_url(
     # -- 2a. Configure the LLM provider (provider-agnostic via LiteLLM) -----
     # Format is "<provider>/<model_name>", e.g. "openai/gpt-4o-mini",
     # "ollama/llama2", "anthropic/claude-3-5-sonnet-latest", etc.
-    llm_config = LLMConfig(
-        provider=provider,
-        api_token= "sk-s-p36D4N5fvrF7cSekbZMg",
-        base_url="https://llm.impactweaver.com",    
-    )
+    api_token = _api_token_for_provider(provider)
+    if not api_token:
+        raise EnvironmentError(
+            f"Missing API key for provider {provider!r}. Set LITELLM_API_KEY "
+            "for litellm_proxy, GROQ_API_KEY for Groq, or OPENAI_API_KEY for OpenAI."
+        )
+
+    llm_config_kwargs = {
+        "provider": provider,
+        "api_token": api_token,
+    }
+    base_url = _base_url_for_provider(provider)
+    if base_url:
+        llm_config_kwargs["base_url"] = base_url
+
+    llm_config = LLMConfig(**llm_config_kwargs)
 
     # -- 2b. Build the LLM extraction strategy -------------------------------
     llm_strategy = LLMExtractionStrategy(
