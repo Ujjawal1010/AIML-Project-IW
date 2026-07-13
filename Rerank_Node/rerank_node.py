@@ -885,7 +885,15 @@ class RerankerNode:
         return order[:keep_count]
 
     # -- main entry point -----------------------------------------------------
-    def rerank(self, extraction_result, query: str) -> RerankedResult:
+    def rerank_with_all(self, extraction_result, query: str) -> tuple[RerankedResult, RerankedResult]:
+        """Score every candidate once and return ``(all_scored, top_ranked)``.
+
+        ``all_scored`` is sorted by score and contains every non-expired
+        candidate, while ``top_ranked`` applies the configured ``top_k`` /
+        ``top_fraction`` selection. Keeping both results in one pass avoids
+        running the bi-encoder and cross-encoder twice merely to create the
+        two output files.
+        """
         if isinstance(extraction_result, dict):
             extraction_result = ExtractionResult(**extraction_result)
         items = list(extraction_result.items)
@@ -903,11 +911,12 @@ class RerankerNode:
 
         n = len(items)
         if n == 0:
-            return RerankedResult(
+            empty_result = RerankedResult(
                 query=query, items=[], total_candidates=0, returned_count=0,
                 top_fraction=self.config.top_fraction, fusion_method=self.config.fusion_method,
                 grant_weights=self.config.grant_weights, news_weights=self.config.news_weights,
             )
+            return empty_result, empty_result
 
         now = datetime.now(timezone.utc)
         texts = [self._item_text(it) for it in items]
@@ -1049,25 +1058,33 @@ class RerankerNode:
         else:
             kept = self._select_top(list(range(n)), final_scores)
 
-        reranked_items: List[RerankedItem] = []
-        for rank, i in enumerate(kept):
-            it = items[i]
-            common = dict(rank=rank + 1, final_score=round(final_scores[i], 6), score_breakdown=breakdowns[i])
-            if isinstance(it, GrantItem):
-                reranked_items.append(RerankedGrantItem(**it.model_dump(), **common))
-            else:
-                reranked_items.append(RerankedNewsItem(**it.model_dump(), **common))
+        def _build_result(selected_indices: List[int]) -> RerankedResult:
+            reranked_items: List[RerankedItem] = []
+            for rank, i in enumerate(selected_indices):
+                it = items[i]
+                common = dict(rank=rank + 1, final_score=round(final_scores[i], 6), score_breakdown=breakdowns[i])
+                if isinstance(it, GrantItem):
+                    reranked_items.append(RerankedGrantItem(**it.model_dump(), **common))
+                else:
+                    reranked_items.append(RerankedNewsItem(**it.model_dump(), **common))
+            return RerankedResult(
+                query=query,
+                items=reranked_items,
+                total_candidates=n,
+                returned_count=len(reranked_items),
+                top_fraction=self.config.top_fraction,
+                fusion_method=self.config.fusion_method,
+                grant_weights=self.config.grant_weights,
+                news_weights=self.config.news_weights,
+            )
 
-        return RerankedResult(
-            query=query,
-            items=reranked_items,
-            total_candidates=n,
-            returned_count=len(reranked_items),
-            top_fraction=self.config.top_fraction,
-            fusion_method=self.config.fusion_method,
-            grant_weights=self.config.grant_weights,
-            news_weights=self.config.news_weights,
-        )
+        all_indices = sorted(range(n), key=lambda i: final_scores[i], reverse=True)
+        return _build_result(all_indices), _build_result(kept)
+
+    def rerank(self, extraction_result, query: str) -> RerankedResult:
+        """Return only the configured top slice (backward-compatible API)."""
+        _, top_ranked = self.rerank_with_all(extraction_result, query)
+        return top_ranked
 
 
 # ---------------------------------------------------------------------------
@@ -1180,7 +1197,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--model-cache-dir", default=str(DEFAULT_MODEL_CACHE_DIR), help="Directory containing predownloaded reranker models")
     p.add_argument("--allow-remote-model-downloads", action="store_true", help="Allow runtime Hugging Face downloads if local models are missing")
     p.add_argument("--no-semantic-rerank", action="store_true", help="Skip bi/cross-encoder scoring entirely")
-    p.add_argument("--output", default="reranked_items.json")
+    p.add_argument("--output", default="reranked_items.json", help="Path for the configured top-ranked results.")
+    p.add_argument("--all-output", default="scored_items.json", help="Path for all scored, non-expired candidates.")
     return p.parse_args()
 
 
@@ -1204,13 +1222,16 @@ def main():
         use_cross_encoder=not args.no_semantic_rerank,
     )
     node = RerankerNode(config)
-    result = node.rerank(data, args.query)
+    all_scored, result = node.rerank_with_all(data, args.query)
+
+    with open(args.all_output, "w", encoding="utf-8") as f:
+        json.dump(all_scored.model_dump(), f, indent=2, ensure_ascii=False)
 
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(result.model_dump(), f, indent=2, ensure_ascii=False)
 
     print(f"Reranked {result.total_candidates} candidate(s) -> kept top {result.returned_count} "
-          f"(fusion={result.fusion_method}). Saved to {args.output}")
+          f"(fusion={result.fusion_method}). Saved all scores to {args.all_output} and top results to {args.output}")
     print(json.dumps(result.model_dump(), indent=2, ensure_ascii=False))
 
 

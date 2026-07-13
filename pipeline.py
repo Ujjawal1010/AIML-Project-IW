@@ -30,6 +30,7 @@ RERANK_MODULE_PATH = RERANK_DIR / "rerank_node.py"
 AGENT_OUTPUT_FILE = REACT_DIR / "discovered_links.json"
 EXTRACT_OUTPUT_FILE = EXTRACTION_DIR / "extracted_items.json"
 RERANK_OUTPUT_FILE = RERANK_DIR / "reranked_items.json"
+RERANK_ALL_OUTPUT_FILE = RERANK_DIR / "scored_items.json"
 
 
 def _load_module(module_name: str, module_path: Path):
@@ -175,6 +176,7 @@ def _prepare_extracted_data_for_rerank(extracted_data: Dict[str, Any]) -> Dict[s
 def run_rerank(
         extracted_data: Dict[str, Any],
         output_path: Path,
+        all_output_path: Path,
         query: str,
         top_fraction: float,
         top_k: Optional[int],
@@ -201,12 +203,16 @@ def run_rerank(
         model_cache_dir=model_cache_dir,
         allow_remote_model_downloads=allow_remote_model_downloads,
     )
-    result = rerank_module.RerankerNode(config).rerank(rerank_input, query)
+    all_scored, result = rerank_module.RerankerNode(config).rerank_with_all(rerank_input, query)
+    all_payload = _model_or_dict_to_dict(all_scored)
     payload = _model_or_dict_to_dict(result)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
+    all_output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(all_output_path, "w", encoding="utf-8") as f:
+        json.dump(all_payload, f, indent=2, ensure_ascii=False)
 
     return payload
 
@@ -215,6 +221,7 @@ async def run_pipeline(args: argparse.Namespace) -> Dict[str, Any]:
     agent_output_path = Path(args.agent_output)
     extract_output_path = Path(args.extract_output)
     rerank_output_path = Path(args.rerank_output)
+    rerank_all_output_path = Path(args.rerank_all_output)
 
     if args.skip_extract:
         extracted_data = _load_json(extract_output_path)
@@ -244,6 +251,7 @@ async def run_pipeline(args: argparse.Namespace) -> Dict[str, Any]:
     return run_rerank(
         extracted_data,
         output_path=rerank_output_path,
+        all_output_path=rerank_all_output_path,
         query=args.query,
         top_fraction=args.top_fraction,
         top_k=args.top_k,
@@ -271,7 +279,6 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--skip-extract",
-        "--skip_extract",
         dest="skip_extract",
         action="store_true",
         help="Use the saved extraction JSON and run only the rerank node.",
@@ -290,6 +297,11 @@ def parse_args() -> argparse.Namespace:
         "--rerank-output",
         default=str(RERANK_OUTPUT_FILE),
         help="Where the reranked JSON should be saved.",
+    )
+    parser.add_argument(
+        "--rerank-all-output",
+        default=str(RERANK_ALL_OUTPUT_FILE),
+        help="Where JSON containing every scored candidate should be saved.",
     )
     parser.add_argument(
         "--limit",
@@ -347,7 +359,7 @@ def main() -> None:
         "Pipeline complete: "
         f"reranked {output['total_candidates']} candidate(s), "
         f"kept {output['returned_count']} item(s), "
-        f"saved to {Path(args.rerank_output)}"
+        f"saved all scores to {Path(args.rerank_all_output)} and top results to {Path(args.rerank_output)}"
     )
 
 
