@@ -1,12 +1,10 @@
 import json
 from langchain.agents.middleware import ToolCallLimitMiddleware
-from langchain_community.callbacks.manager import get_openai_callback
 import os
 from pathlib import Path
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
-from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import HumanMessage
 from typing import List, Literal
 from pydantic import BaseModel, Field, field_validator
@@ -88,89 +86,96 @@ def run_react_discovery(
     output_path: Path = OUTPUT_FILE,
 ) -> DiscoveryOutput:
     
-    with get_openai_callback() as cb:
-        agent, llm = create_impact_weaver_agent()
+    agent, llm = create_impact_weaver_agent()
+    inputs = {"messages": [HumanMessage(content=master_query)]}
+    response = agent.invoke(inputs)
 
-        inputs = {"messages": [HumanMessage(content=master_query)]}
-        response = agent.invoke(inputs)
-
-        # Clean and compile conversation history, filtering out middleware noise
-        conversation_history = []
-        for msg in response["messages"]:
-            if isinstance(msg.content, str) and msg.content.strip():
-                if "Tool call limit" in msg.content or "Do not make additional tool calls" in msg.content:
-                    continue
-                conversation_history.append(msg.content)
-                
-        final_text = "\n\n--- NEXT STEP ---\n\n".join(conversation_history)
-        print(f"\n[SYSTEM LOG] Cleaned context passed to parser: {len(final_text)} characters")
-
-        # Initialize standard 'pro' model completion
-        pro_llm = ChatOpenAI(
-            api_key=os.environ["LITELLM_API_KEY"],
-            model="pro",
-            base_url="https://llm.impactweaver.com/v1",
-            temperature=0.1,
-        )
-        
-        print("[SYSTEM LOG] Invoking 'pro' model parser for explicit JSON generation...")
-
-        # Explicit schema prompt instruction
-        json_extraction_prompt = (
-            "You are a precise JSON parsing assistant. Extract all the valid links, news, and grants "
-            "from the following research summary into a strict JSON object matching this schema:\n\n"
-            "{\n"
-            '  "valid_links": [\n'
-            "    {\n"
-            '      "title": "String containing clean title",\n'
-            '      "url": "String containing valid HTTPS URL",\n'
-            '      "type": "news" or "grant",\n'
-            '      "context_summary": "One-sentence justification",\n'
-            '      "publish_date": "Date string or \'Recent\'"\n'
-            "    }\n"
-            "  ]\n"
-            "}\n\n"
-            "Rules:\n"
-            "1. Respond ONLY with the valid JSON object. Do not wrap it in markdown block characters like ```json.\n"
-            "2. Do not include introductory text or trailing notes.\n\n"
-            f"Research Summary:\n{final_text}"
-        )
-
-        # Get standard string completion response
-        response_message = pro_llm.invoke(json_extraction_prompt)
-        raw_response = response_message.content   
-
-        # Defensive parsing layer: strip out markdown block wrappers if the model accidentally includes them
-        cleaned_json = raw_response.strip()
-        if cleaned_json.startswith("```json"):
-            cleaned_json = cleaned_json[7:]
-        if cleaned_json.startswith("```"):
-            cleaned_json = cleaned_json[3:]
-        if cleaned_json.endswith("```"):
-            cleaned_json = cleaned_json[:-3]
-        cleaned_json = cleaned_json.strip()
-
-        # Manual Pydantic structure verification
-        try:
-            structured_response = DiscoveryOutput.model_validate_json(cleaned_json)
-        except Exception as validation_error:
-            print(f"\n[!] JSON Validation Error: {validation_error}")
-            print("--- Raw output received from model ---")
-            print(raw_response)
-            print("--------------------------------------")
-            return None
-
-        # Save verified data to file
-        with open(output_path, "w", encoding="utf-8") as f:
-            json.dump(structured_response.model_dump(), f, indent=2, ensure_ascii=False)
+    # 1. Native Token Tracking: Sum up tokens from the Agent's internal loop
+    agent_input_tokens = 0
+    agent_output_tokens = 0
+    
+    conversation_history = []
+    for msg in response["messages"]:
+        # Extract metadata if it exists on the message object
+        if hasattr(msg, "usage_metadata") and msg.usage_metadata:
+            agent_input_tokens += msg.usage_metadata.get("input_tokens", 0)
+            agent_output_tokens += msg.usage_metadata.get("output_tokens", 0)
             
-        print(f"[+] SUCCESS: Discovered links successfully written to {output_path}")
+        if isinstance(msg.content, str) and msg.content.strip():
+            if "Tool call limit" in msg.content or "Do not make additional tool calls" in msg.content:
+                continue
+            conversation_history.append(msg.content)
+            
+    final_text = "\n\n--- NEXT STEP ---\n\n".join(conversation_history)
+    print(f"\n[SYSTEM LOG] Cleaned context passed to parser: {len(final_text)} characters")
 
-        print("\n================ TOTAL SCRIPT TOKEN USAGE ================")
-        print(f"Total Tokens Consumed:      {cb.total_tokens}")
-        print(f"Prompt (Input) Tokens:      {cb.prompt_tokens}")
-        print(f"Completion (Output) Tokens: {cb.completion_tokens}")
-        print("==========================================================\n")
+    pro_llm = ChatOpenAI(
+        api_key=os.environ["LITELLM_API_KEY"],
+        model="pro",
+        base_url="https://llm.impactweaver.com/v1",
+        temperature=0.1,
+    )
+    
+    json_extraction_prompt = (
+        "You are a precise JSON parsing assistant. Extract all the valid links, news, and grants "
+        "from the following research summary into a strict JSON object matching this schema:\n\n"
+        "{\n"
+        '  "valid_links": [\n'
+        "    {\n"
+        '      "title": "String containing clean title",\n'
+        '      "url": "String containing valid HTTPS URL",\n'
+        '      "type": "news" or "grant",\n'
+        '      "context_summary": "One-sentence justification",\n'
+        '      "publish_date": "Date string or \'Recent\'"\n'
+        "    }\n"
+        "  ]\n"
+        "}\n\n"
+        "Rules:\n"
+        "1. Respond ONLY with the valid JSON object. Do not wrap it in markdown block characters like ```json.\n"
+        "2. Do not include introductory text or trailing notes.\n\n"
+        f"Research Summary:\n{final_text}"
+    )
+
+    response_message = pro_llm.invoke(json_extraction_prompt)
+    raw_response = response_message.content
+    
+    # 2. Native Token Tracking: Get tokens from the JSON parser's single output
+    parser_usage = response_message.usage_metadata or {}
+    parser_input_tokens = parser_usage.get("input_tokens", 0)
+    parser_output_tokens = parser_usage.get("output_tokens", 0)
+    
+    cleaned_json = raw_response.strip()
+    if cleaned_json.startswith("```json"):
+        cleaned_json = cleaned_json[7:]
+    if cleaned_json.startswith("```"):
+        cleaned_json = cleaned_json[3:]
+    if cleaned_json.endswith("```"):
+        cleaned_json = cleaned_json[:-3]
+    cleaned_json = cleaned_json.strip()
+
+    try:
+        structured_response = DiscoveryOutput.model_validate_json(cleaned_json)
+    except Exception as validation_error:
+        print(f"\n[!] JSON Validation Error: {validation_error}")
+        print("--- Raw output received from model ---")
+        print(raw_response)
+        print("--------------------------------------")
+        return None
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(structured_response.model_dump(), f, indent=2, ensure_ascii=False)
+        
+    print(f"[+] SUCCESS: Discovered links successfully written to {output_path}")
+
+    # 3. Combine and print the grand totals!
+    total_input = agent_input_tokens + parser_input_tokens
+    total_output = agent_output_tokens + parser_output_tokens
+    
+    print("\n================ TOTAL SCRIPT TOKEN USAGE ================")
+    print(f"Total Tokens Consumed:      {total_input + total_output}")
+    print(f"Prompt (Input) Tokens:      {total_input}")
+    print(f"Completion (Output) Tokens: {total_output}")
+    print("==========================================================\n")
 
     return structured_response
 
