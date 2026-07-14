@@ -1,0 +1,103 @@
+{
+  "query": "renewable energy grants and funding opportunities for startups",
+  "items": [
+    {
+      "category": "news",
+      "title": "India seeks to quash Adani airport's nicotine pouch court challenge citing illegality, health risk",
+      "summary": "India's government is arguing that Adani Group's airport sale of nicotine pouches violates drug laws and poses a serious public health risk to citizens. The Adani Group is challenging the official finding that they broke the law. This case could set a precedent for regulating nicotine pouch sales at airports. The High Court in Mumbai is scheduled to hear the legal arguments soon. This regulatory enforcement action demonstrates India's commitment to strict compliance with drug laws and public health protection in commercial operations. India's emphasis on critical mineral self-reliance is reshaping mining governance priorities, requiring companies to secure stakeholder confidence and obtain social license for project success. Corporate boards must integrate communication strategies and stakeholder intelligence into their strategic decision-making processes to strengthen governance and improve execution of strategic initiatives. Transparent communication with stakeholders builds public trust and reinforces investor confidence in the mining industry. This regulatory shift has significant implications for mining companies operating in India, as they must now balance operational efficiency with enhanced stakeholder engagement and governance practices. India's burgeoning talent pool, now the third-largest globally, presents strategic hiring challenges for foreign companies. With over two million professionals working in Global Capability Centres, companies face complex compliance hurdles. Utilizing an Employer of Record (EOR) is crucial for foreign firms to manage payroll, taxes, and legal obligations without establishing a local entity. This approach ensures compliance with India's intricate, multi-layered labor laws and tax reforms, which is especially important for early-stage hiring. The regulatory framework requires careful navigation to avoid penalties and ensure proper adherence to employment and taxation requirements. The Reserve Bank of India's deputy governor has directed financial entities' ombudsmen to enhance their complaint resolution mechanisms. This regulatory directive emphasizes the importance of effective grievance redressal systems within India's financial sector, ensuring that financial institutions maintain robust compliance frameworks for handling customer complaints. The move strengthens regulatory oversight and consumer protection in the financial services industry, which is critical for maintaining public confidence in financial institutions and ensuring adherence to RBI's regulatory standards.",
+      "published_date": "13 Jul, 2026, 03:50 PM IST",
+      "source": "The Economic Times",
+      "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/india-seeks-to-quash-adani-airports-nicotine-pouch-court-challenge-citing-illegality-health-risk/articleshow/132363621.cms",
+      "rank": 1,
+      "final_score": 0.4672,
+      "score_breakdown": {
+        "bm25": 0.30705909388161706,
+        "bi_encoder": 0.6045136526226997,
+        "cross_encoder": 1.6118876707718477e-05,
+        "recency": 0.989601566644282,
+        "completeness": 1.0,
+        "grant_deadline": null,
+        "grant_amount": null,
+        "grant_eligibility_match": null,
+        "grant_indian_ngo_relevance": null,
+        "grant_is_indian_ngo_relevant": null,
+        "grant_deadline_passed": null,
+        "source_credibility": 0.5,
+        "news_indian_ngo_relevance": 0.45193147756350405
+      }
+    },
+    {
+      "category": "news",
+      "title": "SEBI (Foreign Venture Capital Investors) (Amendment) Regulations, 2026 — FVCI Fees Shift from USD to INR",
+      "summary": "SEBI Notification SEBI/LAD-NRO/GN/2026/309 dated 3 July 2026 redenominates FVCI registration, renewal, and late fees from USD to INR equivalents and prescribes a new 5-working-day DDP remittance timeline. The changes are effective 30 December 2026. This regulatory amendment impacts Foreign Venture Capital Investors operating in India by converting their fee structure from US dollars to Indian rupees, streamlining payment procedures for SEBI-regulated entities.",
+      "published_date": "13 July 2026",
+      "source": "Securities and Exchange Board of India (SEBI)",
+      "url": "https://www.corplawupdates.in/updates/sebi-fvci-amendment-regulations-2026-usd-inr-fees",
+      "rank": 2,
+      "final_score": 0.449038,
+      "score_breakdown": {
+        "bm25": 0.22989088242640932,
+        "bi_encoder": 0.6098343804478645,
+        "cross_encoder": 1.4895391703503682e-05,
+        "recency": 0.9031110136170007,
+        "completeness": 1.0,
+        "grant_deadline": null,
+        "grant_amount": null,
+        "grant_eligibility_match": null,
+        "grant_indian_ngo_relevance": null,
+        "grant_is_indian_ngo_relevant": null,
+        "grant_deadline_passed": null,
+        "source_credibility": 0.5,
+        "news_indian_ngo_relevance": 0.43995669304432955
+      }
+    },
+    {
+      "category": "news",
+      "title": "https://indiacsr.in/csr-reforms-future-india-development-ecosystem/",
+      "summary": "A time-sensitive analysis published 1 week ago covering proposed CSR regulatory amendments in India, including the role of the Social Stock Exchange in structuring development partnerships.",
+      "published_date": "Recent",
+      "source": "",
+      "url": "https://indiacsr.in/csr-reforms-future-india-development-ecosystem/",
+      "rank": 3,
+      "final_score": 0.349606,
+      "score_breakdown": {
+        "bm25": 0.0,
+        "bi_encoder": 0.5750891119241714,
+        "cross_encoder": 1.2996911253308868e-05,
+        "recency": 0.5,
+        "completeness": 0.75,
+        "grant_deadline": null,
+        "grant_amount": null,
+        "grant_eligibility_match": null,
+        "grant_indian_ngo_relevance": null,
+        "grant_is_indian_ngo_relevant": null,
+        "grant_deadline_passed": null,
+        "source_credibility": 0.5,
+        "news_indian_ngo_relevance": 0.5958503514725708
+      }
+    }
+  ],
+  "total_candidates": 3,
+  "returned_count": 3,
+  "top_fraction": 0.1,
+  "fusion_method": "weighted_sum",
+  "grant_weights": {
+    "bm25": 0.15,
+    "bi_encoder": 0.15,
+    "cross_encoder": 0.15,
+    "recency": 0.1,
+    "completeness": 0.1,
+    "grant_deadline": 0.15,
+    "grant_amount": 0.1,
+    "grant_eligibility_match": 0.1
+  },
+  "news_weights": {
+    "bm25": 0.2,
+    "bi_encoder": 0.2,
+    "cross_encoder": 0.25,
+    "recency": 0.03,
+    "completeness": 0.2,
+    "source_credibility": 0.02,
+    "news_indian_ngo_relevance": 0.1
+  }
+}
