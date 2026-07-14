@@ -172,3 +172,4 @@ scratch/
 
 # Project-local model cache
 Rerank_Node/model_cache/
+Pipeline_Runs/

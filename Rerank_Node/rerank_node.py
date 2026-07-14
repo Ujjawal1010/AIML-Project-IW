@@ -1302,19 +1302,22 @@ def main():
     )
     node = RerankerNode(config)
     all_grants, all_news, result = node.rerank_with_all(data, args.query)
+    all_grants_payload = {"items": all_grants.model_dump()["items"]}
+    all_news_payload = {"items": all_news.model_dump()["items"]}
+    result_payload = {"items": result.model_dump()["items"]}
 
     with open(args.all_grants_output, "w", encoding="utf-8") as f:
-        json.dump(all_grants.model_dump(), f, indent=2, ensure_ascii=False)
+        json.dump(all_grants_payload, f, indent=2, ensure_ascii=False)
     with open(args.all_news_output, "w", encoding="utf-8") as f:
-        json.dump(all_news.model_dump(), f, indent=2, ensure_ascii=False)
+        json.dump(all_news_payload, f, indent=2, ensure_ascii=False)
 
     with open(args.output, "w", encoding="utf-8") as f:
-        json.dump(result.model_dump(), f, indent=2, ensure_ascii=False)
+        json.dump(result_payload, f, indent=2, ensure_ascii=False)
 
     print(f"Scored {result.total_candidates} candidate(s) -> kept {result.returned_count} final item(s) "
           f"(fusion={result.fusion_method}). Saved grants to {args.all_grants_output}, "
           f"news to {args.all_news_output}, and final results to {args.output}")
-    print(json.dumps(result.model_dump(), indent=2, ensure_ascii=False))
+    print(json.dumps(result_payload, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

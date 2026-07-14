@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage
-from typing import List, Literal
+from typing import List, Literal, Optional
 from pydantic import BaseModel, Field, field_validator
 
 load_dotenv()
@@ -83,7 +83,7 @@ OUTPUT_FILE = Path(__file__).parent / "discovered_links.json"
 
 def run_react_discovery(
     master_query: str = DEFAULT_MASTER_QUERY,
-    output_path: Path = OUTPUT_FILE,
+    output_path: Optional[Path] = OUTPUT_FILE,
 ) -> DiscoveryOutput:
     
     agent, llm = create_impact_weaver_agent()
@@ -162,10 +162,14 @@ def run_react_discovery(
         print("--------------------------------------")
         return None
 
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(structured_response.model_dump(), f, indent=2, ensure_ascii=False)
-        
-    print(f"[+] SUCCESS: Discovered links successfully written to {output_path}")
+    if output_path is not None:
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(structured_response.model_dump(), f, indent=2, ensure_ascii=False)
+        print(f"[+] SUCCESS: Discovered links successfully written to {output_path}")
+    else:
+        print("[+] SUCCESS: Discovered links generated in memory")
 
     # 3. Combine and print the grand totals!
     total_input = agent_input_tokens + parser_input_tokens

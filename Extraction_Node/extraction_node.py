@@ -583,7 +583,7 @@ async def extract_link(
 
 async def extract_many_from_links(
         source_links: Sequence[Dict[str, Any]],
-        output_path: Union[str, Path] = OUTPUT_FILE,
+        output_path: Optional[Union[str, Path]] = OUTPUT_FILE,
         provider: str = "litellm_proxy/lite",
         input_format: str = "markdown",
         chunk_token_threshold: int = 1200,
@@ -594,9 +594,9 @@ async def extract_many_from_links(
         headless: bool = True,
 ) -> Dict[str, Any]:
     """
-    Process all discovered URLs and save one combined JSON file.
+    Process all discovered URLs and optionally save one combined JSON file.
 
-    The saved file contains one schema-shaped object per discovered URL:
+    The output contains one schema-shaped object per discovered URL:
     {"items": [{...}, {...}]}
     """
     items: List[dict] = []
@@ -617,10 +617,11 @@ async def extract_many_from_links(
 
     output = {"items": items}
 
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2, ensure_ascii=False)
+    if output_path is not None:
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(output, f, indent=2, ensure_ascii=False)
 
     return output
 

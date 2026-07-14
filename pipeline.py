@@ -4,8 +4,7 @@ Flow:
 1. Call the ReAct discovery node (`ReAct_Node/discovery_agent.py`).
 2. Parse its JSON output and collect each discovered URL with its `type`.
 3. Pass all `{url, type}` records into `Extraction_Node/extraction_node.py`.
-4. Save the combined extraction output to
-   `Extraction_Node/extracted_items.json`.
+4. Return the combined extraction output, optionally saving it to JSON.
 5. Rerank the extracted items with `Rerank_Node/rerank_node.py`.
 """
 
@@ -17,7 +16,7 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -67,22 +66,48 @@ def _load_json(path: Path) -> Dict[str, Any]:
     return payload
 
 
-def run_agent(master_query: Optional[str], output_path: Path) -> Dict[str, Any]:
+def _optional_path(value: Optional[str]) -> Optional[Path]:
+    return Path(value) if value else None
+
+
+def _items_only_payload(value: Any) -> Dict[str, Any]:
+    payload = _model_or_dict_to_dict(value)
+    items = payload.get("items")
+    if not isinstance(items, list):
+        raise ValueError("Expected rerank output to contain an `items` list.")
+    return {"items": items}
+
+
+def _save_json_if_requested(path: Optional[Path], payload: Dict[str, Any]) -> None:
+    if path is None:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+
+
+def run_agent(master_query: Optional[str], output_path: Optional[Path]) -> Dict[str, Any]:
     agent_module = _load_module("impact_weaver_agents", AGENT_MODULE_PATH)
 
     if not hasattr(agent_module, "run_react_discovery"):
         raise AttributeError(f"{AGENT_MODULE_PATH} must expose run_react_discovery().")
+
+    if output_path is not None:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
 
     kwargs = {"output_path": output_path}
     if master_query:
         kwargs["master_query"] = master_query
 
     discovery_output = agent_module.run_react_discovery(**kwargs)
+    if discovery_output is None:
+        raise ValueError(
+            "Discovery agent did not return valid structured JSON. "
+            "Check the discovery agent logs for the raw model output and validation error."
+        )
     payload = _model_or_dict_to_dict(discovery_output)
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
+    _save_json_if_requested(output_path, payload)
 
     return payload
 
@@ -107,7 +132,7 @@ def parse_agent_links(agent_payload: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 async def run_extraction(
         links: List[Dict[str, Any]],
-        output_path: Path,
+        output_path: Optional[Path],
         provider: str,
         input_format: str,
         chunk_token_threshold: int,
@@ -174,11 +199,11 @@ def _prepare_extracted_data_for_rerank(extracted_data: Dict[str, Any]) -> Dict[s
     return {"items": normalised_items}
 
 
-def run_rerank(
+def run_rerank_outputs(
         extracted_data: Dict[str, Any],
-        output_path: Path,
-        grants_output_path: Path,
-        news_output_path: Path,
+        output_path: Optional[Path],
+        grants_output_path: Optional[Path],
+        news_output_path: Optional[Path],
         query: str,
         top_fraction: float,
         top_k: Optional[int],
@@ -187,7 +212,7 @@ def run_rerank(
         use_semantic_models: bool,
         model_cache_dir: str,
         allow_remote_model_downloads: bool,
-) -> Dict[str, Any]:
+) -> Dict[str, Dict[str, Any]]:
     rerank_module = load_rerank_module()
     required_attrs = ("RerankConfig", "RerankerNode")
     for attr in required_attrs:
@@ -206,34 +231,66 @@ def run_rerank(
         allow_remote_model_downloads=allow_remote_model_downloads,
     )
     all_grants, all_news, result = rerank_module.RerankerNode(config).rerank_with_all(rerank_input, query)
-    grants_payload = _model_or_dict_to_dict(all_grants)
-    news_payload = _model_or_dict_to_dict(all_news)
-    payload = _model_or_dict_to_dict(result)
+    grants_payload = _items_only_payload(all_grants)
+    news_payload = _items_only_payload(all_news)
+    selected_payload = _items_only_payload(result)
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
-    grants_output_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(grants_output_path, "w", encoding="utf-8") as f:
-        json.dump(grants_payload, f, indent=2, ensure_ascii=False)
-    news_output_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(news_output_path, "w", encoding="utf-8") as f:
-        json.dump(news_payload, f, indent=2, ensure_ascii=False)
+    _save_json_if_requested(output_path, selected_payload)
+    _save_json_if_requested(grants_output_path, grants_payload)
+    _save_json_if_requested(news_output_path, news_payload)
 
-    return payload
+    return {
+        "selected": selected_payload,
+        "all_grants": grants_payload,
+        "all_news": news_payload,
+    }
 
 
-async def run_pipeline(args: argparse.Namespace) -> Dict[str, Any]:
-    agent_output_path = Path(args.agent_output)
-    extract_output_path = Path(args.extract_output)
-    rerank_output_path = Path(args.rerank_output)
-    rerank_grants_output_path = Path(args.rerank_grants_output)
-    rerank_news_output_path = Path(args.rerank_news_output)
+def run_rerank(
+        extracted_data: Dict[str, Any],
+        output_path: Optional[Path],
+        grants_output_path: Optional[Path],
+        news_output_path: Optional[Path],
+        query: str,
+        top_fraction: float,
+        top_k: Optional[int],
+        per_category_top: bool,
+        fusion_method: str,
+        use_semantic_models: bool,
+        model_cache_dir: str,
+        allow_remote_model_downloads: bool,
+) -> Dict[str, Any]:
+    return run_rerank_outputs(
+        extracted_data=extracted_data,
+        output_path=output_path,
+        grants_output_path=grants_output_path,
+        news_output_path=news_output_path,
+        query=query,
+        top_fraction=top_fraction,
+        top_k=top_k,
+        per_category_top=per_category_top,
+        fusion_method=fusion_method,
+        use_semantic_models=use_semantic_models,
+        model_cache_dir=model_cache_dir,
+        allow_remote_model_downloads=allow_remote_model_downloads,
+    )["selected"]
+
+
+async def run_pipeline_outputs(args: argparse.Namespace) -> Dict[str, Dict[str, Any]]:
+    agent_output_path = _optional_path(args.agent_output)
+    extract_output_path = _optional_path(args.extract_output)
+    rerank_output_path = _optional_path(args.rerank_output)
+    rerank_grants_output_path = _optional_path(args.rerank_grants_output)
+    rerank_news_output_path = _optional_path(args.rerank_news_output)
 
     if args.skip_extract:
+        if extract_output_path is None:
+            raise ValueError("--skip-extract requires --extract-output to point to a saved extraction JSON file.")
         extracted_data = _load_json(extract_output_path)
     else:
         if args.skip_agent:
+            if agent_output_path is None:
+                raise ValueError("--skip-agent requires --agent-output to point to a saved discovery JSON file.")
             agent_payload = _load_json(agent_output_path)
         else:
             agent_payload = run_agent(args.master_query, agent_output_path)
@@ -255,7 +312,7 @@ async def run_pipeline(args: argparse.Namespace) -> Dict[str, Any]:
             max_tokens=args.max_tokens,
         )
 
-    return run_rerank(
+    return run_rerank_outputs(
         extracted_data,
         output_path=rerank_output_path,
         grants_output_path=rerank_grants_output_path,
@@ -271,7 +328,12 @@ async def run_pipeline(args: argparse.Namespace) -> Dict[str, Any]:
     )
 
 
-def parse_args() -> argparse.Namespace:
+async def run_pipeline(args: argparse.Namespace) -> Dict[str, Any]:
+    outputs = await run_pipeline_outputs(args)
+    return outputs["selected"]
+
+
+def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Integrate ReAct discovery, Crawl4AI extraction, and reranking."
     )
@@ -362,16 +424,16 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Skip Hugging Face sentence-transformer bi/cross-encoder model loading.",
     )
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def main() -> None:
     args = parse_args()
     output = asyncio.run(run_pipeline(args))
+    selected_count = len(output.get("items", []))
     print(
         "Pipeline complete: "
-        f"reranked {output['total_candidates']} candidate(s), "
-        f"kept {output['returned_count']} item(s), "
+        f"kept {selected_count} selected item(s), "
         f"saved grants to {Path(args.rerank_grants_output)}, news to {Path(args.rerank_news_output)}, "
         f"and final results to {Path(args.rerank_output)}"
     )
