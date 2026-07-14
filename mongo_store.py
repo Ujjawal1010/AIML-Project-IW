@@ -5,7 +5,7 @@ from __future__ import annotations
 import copy
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta    
 from typing import Any, Dict, Iterable, List, Tuple
 
 from dotenv import load_dotenv
@@ -148,7 +148,8 @@ def save_pipeline_outputs_to_mongo(
         all_news_payload,
     )
 
-    saved_at = datetime.now(timezone.utc)
+    IST = timezone(timedelta(hours=5, minutes=30))
+    saved_at = datetime.now(IST)
     collection_names = _collection_names()
     database_name = _database_name()
 
