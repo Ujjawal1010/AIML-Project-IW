@@ -234,13 +234,17 @@ class ScoreBreakdown(BaseModel):
     grant_deadline: Optional[float] = None
     grant_amount: Optional[float] = None
     grant_eligibility_match: Optional[float] = None
+    grant_indian_ngo_relevance: Optional[float] = None
+    grant_is_indian_ngo_relevant: Optional[bool] = None
+    grant_deadline_passed: Optional[bool] = None
     # news-only
     source_credibility: Optional[float] = None
+    news_indian_ngo_relevance: Optional[float] = None
 
 
 class RerankedGrantItem(GrantItem):
-    rank: int = Field(..., description="1-indexed rank after reranking (1 = most relevant)")
-    final_score: float = Field(..., description="Final fused relevance score in [0, 1] used to produce `rank`")
+    rank: Optional[int] = Field(None, description="Unused for grants because grants are accepted/rejected, not ranked.")
+    final_score: bool = Field(..., description="True only when the grant is relevant to Indian NGOs and its known deadline has not passed.")
     score_breakdown: ScoreBreakdown
 
 
@@ -311,17 +315,17 @@ class RerankConfig(BaseModel):
     )
     news_weights: Dict[str, float] = Field(
         default_factory=lambda: {
-            "bm25": 0.15,
+            "bm25": 0.20,
             "bi_encoder": 0.20,
-            "cross_encoder": 0.20,
-            "recency": 0.25,
-            "completeness": 0.10,
-            "source_credibility": 0.10,
+            "cross_encoder": 0.25,
+            "recency": 0.03,
+            "completeness": 0.20,
+            "source_credibility": 0.02,
+            "news_indian_ngo_relevance": 0.10,
         },
         description=(
-            "Signal weights applied to NewsItem rows. Recency is weighted much higher than in "
-            "grant_weights by default, since stale news is far less useful than a stale-but-still-open "
-            "grant. Non-news keys (grant_deadline, etc.) are ignored here."
+            "Signal weights applied to NewsItem rows. Relevance (BM25, bi-encoder and cross-encoder) "
+            "and extraction completeness dominate; recency is intentionally a minor signal."
         ),
     )
 
@@ -369,7 +373,10 @@ class RerankConfig(BaseModel):
     recency_default_score: float = Field(0.5, description="Neutral score used when no date could be parsed, so missing data isn't punished")
 
     # --- grants ---
-    exclude_expired_grants: bool = Field(True, description="Drop grants whose end_date has already passed before scoring/ranking at all")
+    grant_indian_ngo_relevance_threshold: float = Field(
+        0.45,
+        description="Minimum Indian-NGO relevance score required for a grant's boolean final_score to be true.",
+    )
     grant_min_days_needed: float = Field(3.0, description="Below this many days-remaining, a deadline is treated as unactionable (score 0)")
     grant_ideal_days_remaining: float = Field(21.0, description="Days-remaining that scores highest — enough runway to prepare a strong application")
     grant_days_std: float = Field(20.0, description="Spread of the deadline 'sweet spot' bump around grant_ideal_days_remaining")
@@ -554,6 +561,41 @@ def _grant_eligibility_match_score(eligibility: Optional[str], query: str) -> Op
     return len(e_tokens & q_tokens) / len(q_tokens)
 
 
+def _grant_indian_ngo_relevance_score(item: GrantItem, query_relevance: float) -> float:
+    """Return an auditable Indian-NGO relevance score for a grant.
+
+    The semantic/lexical query score is combined with explicit India and
+    NGO/social-impact evidence from the extracted grant fields. This keeps
+    the boolean grant decision explainable instead of treating an arbitrary
+    funding amount or recency value as proof of relevance.
+    """
+    text = " ".join(
+        value for value in [item.title, item.description, item.eligibility, item.application_url]
+        if value
+    ).lower()
+    india_terms = ("india", "indian", ".in/", ".gov.in", "₹", "rs.", "inr")
+    ngo_terms = (
+        "ngo", "nonprofit", "non-profit", "non governmental", "non-governmental",
+        "civil society", "social impact", "charity", "voluntary organisation", "voluntary organization",
+    )
+    india_evidence = 1.0 if any(term in text for term in india_terms) else 0.0
+    ngo_evidence = 1.0 if any(term in text for term in ngo_terms) else 0.0
+    return 0.45 * query_relevance + 0.30 * india_evidence + 0.25 * ngo_evidence
+
+
+def _news_indian_ngo_relevance_score(item: NewsItem, query_relevance: float) -> float:
+    """Score whether a news item concerns Indian NGOs/social impact."""
+    text = " ".join(value for value in [item.title, item.summary, item.source, item.url] if value).lower()
+    india_terms = ("india", "indian", ".in/", ".gov.in")
+    ngo_terms = (
+        "ngo", "nonprofit", "non-profit", "non governmental", "non-governmental",
+        "civil society", "social impact", "csr", "charity", "voluntary organisation", "voluntary organization",
+    )
+    india_evidence = 1.0 if any(term in text for term in india_terms) else 0.0
+    ngo_evidence = 1.0 if any(term in text for term in ngo_terms) else 0.0
+    return 0.50 * query_relevance + 0.30 * india_evidence + 0.20 * ngo_evidence
+
+
 def _source_credibility_score(
     source: Optional[str],
     url: Optional[str],
@@ -642,9 +684,8 @@ def _grant_deadline_score(
     """
     Scores how "actionable" a grant's deadline is, in [0, 1].
 
-    Favours deadlines that are: not already passed (a second safety net
-    here; the primary filter is `RerankConfig.exclude_expired_grants`,
-    applied before scoring), not so close there's no time to prepare a real
+    Favours deadlines that are: not already passed (a separate boolean grant
+    decision rejects expired grants), not so close there's no time to prepare a real
     application (`min_days_needed`), and centred on a configurable "sweet
     spot" (`ideal_days_remaining`, default ~3 weeks out).
 
@@ -885,29 +926,11 @@ class RerankerNode:
         return order[:keep_count]
 
     # -- main entry point -----------------------------------------------------
-    def rerank_with_all(self, extraction_result, query: str) -> tuple[RerankedResult, RerankedResult]:
-        """Score every candidate once and return ``(all_scored, top_ranked)``.
-
-        ``all_scored`` is sorted by score and contains every non-expired
-        candidate, while ``top_ranked`` applies the configured ``top_k`` /
-        ``top_fraction`` selection. Keeping both results in one pass avoids
-        running the bi-encoder and cross-encoder twice merely to create the
-        two output files.
-        """
+    def rerank_with_all(self, extraction_result, query: str) -> tuple[RerankedResult, RerankedResult, RerankedResult]:
+        """Return ``(all_grants, all_news, final_items)`` from one scoring pass."""
         if isinstance(extraction_result, dict):
             extraction_result = ExtractionResult(**extraction_result)
         items = list(extraction_result.items)
-
-        if self.config.exclude_expired_grants:
-            now_for_filter = datetime.now(timezone.utc)
-
-            def _is_expired_grant(it: ExtractedItem) -> bool:
-                if not isinstance(it, GrantItem):
-                    return False
-                d = _parse_date(it.end_date)
-                return d is not None and d < now_for_filter
-
-            items = [it for it in items if not _is_expired_grant(it)]
 
         n = len(items)
         if n == 0:
@@ -916,7 +939,7 @@ class RerankerNode:
                 top_fraction=self.config.top_fraction, fusion_method=self.config.fusion_method,
                 grant_weights=self.config.grant_weights, news_weights=self.config.news_weights,
             )
-            return empty_result, empty_result
+            return empty_result, empty_result, empty_result
 
         now = datetime.now(timezone.utc)
         texts = [self._item_text(it) for it in items]
@@ -964,6 +987,28 @@ class RerankerNode:
             ) if isinstance(it, NewsItem) else None
             for it in items
         ]
+        query_relevance = [(bm25[i] + bi_enc[i] + cross_enc[i]) / 3.0 for i in range(n)]
+        grant_relevance_scores = [
+            _grant_indian_ngo_relevance_score(it, query_relevance[i]) if isinstance(it, GrantItem) else None
+            for i, it in enumerate(items)
+        ]
+        news_relevance_scores = [
+            _news_indian_ngo_relevance_score(it, query_relevance[i]) if isinstance(it, NewsItem) else None
+            for i, it in enumerate(items)
+        ]
+        grant_deadline_passed = [
+            (end_dates[i] is not None and end_dates[i] < now) if is_grant[i] else None
+            for i in range(n)
+        ]
+        grant_is_accepted = [
+            bool(
+                is_grant[i]
+                and grant_relevance_scores[i] is not None
+                and grant_relevance_scores[i] >= self.config.grant_indian_ngo_relevance_threshold
+                and not grant_deadline_passed[i]
+            )
+            for i in range(n)
+        ]
 
         breakdowns: List[ScoreBreakdown] = [
             ScoreBreakdown(
@@ -971,7 +1016,14 @@ class RerankerNode:
                 recency=recency[i], completeness=completeness[i],
                 grant_deadline=deadline_scores[i], grant_amount=amount_scores[i],
                 grant_eligibility_match=eligibility_scores[i],
+                grant_indian_ngo_relevance=grant_relevance_scores[i],
+                grant_is_indian_ngo_relevant=(
+                    grant_relevance_scores[i] >= self.config.grant_indian_ngo_relevance_threshold
+                    if grant_relevance_scores[i] is not None else None
+                ),
+                grant_deadline_passed=grant_deadline_passed[i],
                 source_credibility=credibility_scores[i],
+                news_indian_ngo_relevance=news_relevance_scores[i],
             )
             for i in range(n)
         ]
@@ -994,7 +1046,10 @@ class RerankerNode:
                         "grant_eligibility_match": eligibility_scores[i],
                     }
                 else:
-                    extra = {"source_credibility": credibility_scores[i]}
+                    extra = {
+                        "source_credibility": credibility_scores[i],
+                        "news_indian_ngo_relevance": news_relevance_scores[i],
+                    }
 
                 total_w = sum(weights.get(k, 0.0) for k in components)
                 score = sum(components[k] * weights.get(k, 0.0) for k in components)
@@ -1027,6 +1082,7 @@ class RerankerNode:
             amount_rank = _subset_ranks(grant_idxs, amount_scores)
             eligibility_rank = _subset_ranks(grant_idxs, eligibility_scores)
             credibility_rank = _subset_ranks(news_idxs, credibility_scores)
+            news_relevance_rank = _subset_ranks(news_idxs, news_relevance_scores)
 
             raw_rrf: List[float] = []
             for i in range(n):
@@ -1042,6 +1098,8 @@ class RerankerNode:
                 else:
                     if i in credibility_rank:
                         score += weights.get("source_credibility", 0.0) / (k_const + credibility_rank[i])
+                    if i in news_relevance_rank:
+                        score += weights.get("news_indian_ngo_relevance", 0.0) / (k_const + news_relevance_rank[i])
                 raw_rrf.append(score)
             # RRF scores aren't naturally in [0,1]; normalise for a
             # consistent output range regardless of fusion_method.
@@ -1049,42 +1107,62 @@ class RerankerNode:
         else:
             raise ValueError(f"Unknown fusion_method: {self.config.fusion_method!r}")
 
-        # ---- select the top slice ----
-        if self.config.per_category_top:
-            grant_idxs_all = [i for i in range(n) if is_grant[i]]
-            news_idxs_all = [i for i in range(n) if not is_grant[i]]
-            kept = self._select_top(grant_idxs_all, final_scores) + self._select_top(news_idxs_all, final_scores)
-            kept.sort(key=lambda i: final_scores[i], reverse=True)
-        else:
-            kept = self._select_top(list(range(n)), final_scores)
+        grant_indices = [i for i in range(n) if is_grant[i]]
+        news_indices = [i for i in range(n) if not is_grant[i]]
+        top_news_indices = self._select_top(news_indices, final_scores)
+        accepted_grant_indices = [i for i in grant_indices if grant_is_accepted[i]]
 
-        def _build_result(selected_indices: List[int]) -> RerankedResult:
-            reranked_items: List[RerankedItem] = []
-            for rank, i in enumerate(selected_indices):
-                it = items[i]
-                common = dict(rank=rank + 1, final_score=round(final_scores[i], 6), score_breakdown=breakdowns[i])
-                if isinstance(it, GrantItem):
-                    reranked_items.append(RerankedGrantItem(**it.model_dump(), **common))
-                else:
-                    reranked_items.append(RerankedNewsItem(**it.model_dump(), **common))
+        def _result_for(output_items: List[RerankedItem], total_candidates: int) -> RerankedResult:
             return RerankedResult(
                 query=query,
-                items=reranked_items,
-                total_candidates=n,
-                returned_count=len(reranked_items),
+                items=output_items,
+                total_candidates=total_candidates,
+                returned_count=len(output_items),
                 top_fraction=self.config.top_fraction,
                 fusion_method=self.config.fusion_method,
                 grant_weights=self.config.grant_weights,
                 news_weights=self.config.news_weights,
             )
 
-        all_indices = sorted(range(n), key=lambda i: final_scores[i], reverse=True)
-        return _build_result(all_indices), _build_result(kept)
+        all_grants = [
+            RerankedGrantItem(
+                **items[i].model_dump(),
+                final_score=grant_is_accepted[i],
+                score_breakdown=breakdowns[i],
+            )
+            for i in grant_indices
+        ]
+        all_news = [
+            RerankedNewsItem(
+                **items[i].model_dump(),
+                rank=rank + 1,
+                final_score=round(final_scores[i], 6),
+                score_breakdown=breakdowns[i],
+            )
+            for rank, i in enumerate(sorted(news_indices, key=lambda i: final_scores[i], reverse=True))
+        ]
+        final_items: List[RerankedItem] = [
+            RerankedGrantItem(
+                **items[i].model_dump(), final_score=True, score_breakdown=breakdowns[i]
+            )
+            for i in accepted_grant_indices
+        ] + [
+            RerankedNewsItem(
+                **items[i].model_dump(), rank=rank + 1,
+                final_score=round(final_scores[i], 6), score_breakdown=breakdowns[i]
+            )
+            for rank, i in enumerate(top_news_indices)
+        ]
+        return (
+            _result_for(all_grants, len(grant_indices)),
+            _result_for(all_news, len(news_indices)),
+            _result_for(final_items, n),
+        )
 
     def rerank(self, extraction_result, query: str) -> RerankedResult:
-        """Return only the configured top slice (backward-compatible API)."""
-        _, top_ranked = self.rerank_with_all(extraction_result, query)
-        return top_ranked
+        """Return accepted grants plus the configured top slice of news."""
+        _, _, final_items = self.rerank_with_all(extraction_result, query)
+        return final_items
 
 
 # ---------------------------------------------------------------------------
@@ -1147,7 +1225,7 @@ def _demo_data() -> dict:
             "funding_amount": "₹5 Crore",
             "eligibility": "Large enterprises and public sector undertakings",
             "start_date": fmt(today - timedelta(days=5)),
-            "end_date": fmt(today - timedelta(days=1)),  # already expired -> filtered out
+            "end_date": fmt(today - timedelta(days=1)),  # already expired -> boolean final_score is false
             "application_mode": "online",
             "application_url": "https://example.gov/apply/clean-energy-fund",
         },
@@ -1192,13 +1270,14 @@ def parse_args() -> argparse.Namespace:
                    help="The query/interest to rank items against")
     p.add_argument("--top-fraction", type=float, default=0.10, help="Fraction of items to keep, e.g. 0.10 for top 10%%")
     p.add_argument("--top-k", type=int, default=None, help="Absolute number of items to keep (overrides --top-fraction)")
-    p.add_argument("--per-category-top", action="store_true", help="Apply the top cutoff separately to grants and news instead of one pooled ranking")
+    p.add_argument("--per-category-top", action="store_true", help="Retained for compatibility; only news items use the top cutoff.")
     p.add_argument("--fusion-method", choices=["weighted_sum", "rrf"], default="weighted_sum")
     p.add_argument("--model-cache-dir", default=str(DEFAULT_MODEL_CACHE_DIR), help="Directory containing predownloaded reranker models")
     p.add_argument("--allow-remote-model-downloads", action="store_true", help="Allow runtime Hugging Face downloads if local models are missing")
     p.add_argument("--no-semantic-rerank", action="store_true", help="Skip bi/cross-encoder scoring entirely")
-    p.add_argument("--output", default="reranked_items.json", help="Path for the configured top-ranked results.")
-    p.add_argument("--all-output", default="scored_items.json", help="Path for all scored, non-expired candidates.")
+    p.add_argument("--output", default="reranked_items.json", help="Path for accepted grants plus the configured top-ranked news.")
+    p.add_argument("--all-grants-output", default="scored_grant_items.json", help="Path for every grant and its boolean final score.")
+    p.add_argument("--all-news-output", default="scored_news_items.json", help="Path for every news item and its continuous final score.")
     return p.parse_args()
 
 
@@ -1222,16 +1301,19 @@ def main():
         use_cross_encoder=not args.no_semantic_rerank,
     )
     node = RerankerNode(config)
-    all_scored, result = node.rerank_with_all(data, args.query)
+    all_grants, all_news, result = node.rerank_with_all(data, args.query)
 
-    with open(args.all_output, "w", encoding="utf-8") as f:
-        json.dump(all_scored.model_dump(), f, indent=2, ensure_ascii=False)
+    with open(args.all_grants_output, "w", encoding="utf-8") as f:
+        json.dump(all_grants.model_dump(), f, indent=2, ensure_ascii=False)
+    with open(args.all_news_output, "w", encoding="utf-8") as f:
+        json.dump(all_news.model_dump(), f, indent=2, ensure_ascii=False)
 
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(result.model_dump(), f, indent=2, ensure_ascii=False)
 
-    print(f"Reranked {result.total_candidates} candidate(s) -> kept top {result.returned_count} "
-          f"(fusion={result.fusion_method}). Saved all scores to {args.all_output} and top results to {args.output}")
+    print(f"Scored {result.total_candidates} candidate(s) -> kept {result.returned_count} final item(s) "
+          f"(fusion={result.fusion_method}). Saved grants to {args.all_grants_output}, "
+          f"news to {args.all_news_output}, and final results to {args.output}")
     print(json.dumps(result.model_dump(), indent=2, ensure_ascii=False))
 
 

@@ -2,6 +2,118 @@
   "query": "renewable energy grants and funding opportunities for startups",
   "items": [
     {
+      "category": "grant",
+      "title": "https://www2.fundsforngos.org/individuals/grant-in-aid-scheme-for-educational-research-and-seminars-in-india/",
+      "description": "An active rolling grant offering up to ₹5 lakh for eligible educational research and seminar activities in India, with a deadline of 31 December 2026, posted 5 days ago.",
+      "funding_amount": null,
+      "eligibility": null,
+      "start_date": "",
+      "end_date": null,
+      "application_mode": null,
+      "application_url": "https://www2.fundsforngos.org/individuals/grant-in-aid-scheme-for-educational-research-and-seminars-in-india/",
+      "rank": null,
+      "final_score": true,
+      "score_breakdown": {
+        "bm25": 0.26033488439742525,
+        "bi_encoder": 0.6544138342142105,
+        "cross_encoder": 5.395744217626127e-05,
+        "recency": 0.5,
+        "completeness": 0.2857142857142857,
+        "grant_deadline": null,
+        "grant_amount": null,
+        "grant_eligibility_match": null,
+        "grant_indian_ngo_relevance": 0.6872204014080718,
+        "grant_is_indian_ngo_relevant": true,
+        "grant_deadline_passed": false,
+        "source_credibility": null,
+        "news_indian_ngo_relevance": null
+      }
+    },
+    {
+      "category": "grant",
+      "title": "https://onepurpos.in/openings/grants/application-open-for-terraformation-accelerator-2026-terraformation-opg-26-00129",
+      "description": "India's social impact platform OnePurpos lists an open application call for the Terraformation Accelerator 2026, posted 2 days ago.",
+      "funding_amount": null,
+      "eligibility": null,
+      "start_date": "",
+      "end_date": null,
+      "application_mode": null,
+      "application_url": "https://onepurpos.in/openings/grants/application-open-for-terraformation-accelerator-2026-terraformation-opg-26-00129",
+      "rank": null,
+      "final_score": true,
+      "score_breakdown": {
+        "bm25": 0.14106112808106724,
+        "bi_encoder": 0.6352458894252777,
+        "cross_encoder": 2.227388592953684e-05,
+        "recency": 0.5,
+        "completeness": 0.2857142857142857,
+        "grant_deadline": null,
+        "grant_amount": null,
+        "grant_eligibility_match": null,
+        "grant_indian_ngo_relevance": 0.6664493937088412,
+        "grant_is_indian_ngo_relevant": true,
+        "grant_deadline_passed": false,
+        "source_credibility": null,
+        "news_indian_ngo_relevance": null
+      }
+    },
+    {
+      "category": "grant",
+      "title": "Invitation for Research Pre-Proposals for Funding by ICAR-NASF",
+      "description": "Research pre-proposals funding opportunity through the National Agricultural Science Fund (NASF) of the Indian Council of Agricultural Research",
+      "funding_amount": null,
+      "eligibility": null,
+      "start_date": "",
+      "end_date": null,
+      "application_mode": null,
+      "application_url": "https://icar.org.in/en/invitation-research-pre-proposals-funding-icar-nasf-0",
+      "rank": null,
+      "final_score": true,
+      "score_breakdown": {
+        "bm25": 0.6529256989971906,
+        "bi_encoder": 0.6544388383626938,
+        "cross_encoder": 0.0002211743693964319,
+        "recency": 0.5,
+        "completeness": 0.2857142857142857,
+        "grant_deadline": null,
+        "grant_amount": null,
+        "grant_eligibility_match": null,
+        "grant_indian_ngo_relevance": 0.49613785675939215,
+        "grant_is_indian_ngo_relevant": true,
+        "grant_deadline_passed": false,
+        "source_credibility": null,
+        "news_indian_ngo_relevance": null
+      }
+    },
+    {
+      "category": "grant",
+      "title": "NGO Grants Application Processing System - Ministry of Agriculture and Farmers Welfare",
+      "description": "NGO Grants Application Processing System facilitates the NGOs to apply for Grants to the Ministry and track the status of their applications. It also facilitates the Ministry to process the applications and upload the sanction orders after completion of processing.",
+      "funding_amount": "2.63 Crores (FY 2016-2017)",
+      "eligibility": "Non-Governmental Organizations (NGOs)",
+      "start_date": "",
+      "end_date": null,
+      "application_mode": "online",
+      "application_url": "https://mofapp.nic.in/ngogrant/Public/ApplicantRegister.aspx",
+      "rank": null,
+      "final_score": true,
+      "score_breakdown": {
+        "bm25": 1.0,
+        "bi_encoder": 0.6719868928194046,
+        "cross_encoder": 1.981782568198394e-05,
+        "recency": 0.5,
+        "completeness": 0.7142857142857143,
+        "grant_deadline": null,
+        "grant_amount": 0.0,
+        "grant_eligibility_match": 0.0,
+        "grant_indian_ngo_relevance": 0.800801006596763,
+        "grant_is_indian_ngo_relevant": true,
+        "grant_deadline_passed": false,
+        "source_credibility": null,
+        "news_indian_ngo_relevance": null
+      }
+    },
+    {
       "category": "news",
       "title": "India seeks to quash Adani airport's nicotine pouch court challenge citing illegality, health risk",
       "summary": "India's government is arguing that Adani Group's airport sale of nicotine pouches violates drug laws and poses a serious public health risk to citizens. The Adani Group is challenging the official finding that they broke the law. This case could set a precedent for regulating nicotine pouch sales at airports. The High Court in Mumbai is scheduled to hear the legal arguments soon. This regulatory enforcement action demonstrates India's commitment to strict compliance with drug laws and public health protection in commercial operations. India's emphasis on critical mineral self-reliance is reshaping mining governance priorities, requiring companies to secure stakeholder confidence and obtain social license for project success. Corporate boards must integrate communication strategies and stakeholder intelligence into their strategic decision-making processes to strengthen governance and improve execution of strategic initiatives. Transparent communication with stakeholders builds public trust and reinforces investor confidence in the mining industry. This regulatory shift has significant implications for mining companies operating in India, as they must now balance operational efficiency with enhanced stakeholder engagement and governance practices. India's burgeoning talent pool, now the third-largest globally, presents strategic hiring challenges for foreign companies. With over two million professionals working in Global Capability Centres, companies face complex compliance hurdles. Utilizing an Employer of Record (EOR) is crucial for foreign firms to manage payroll, taxes, and legal obligations without establishing a local entity. This approach ensures compliance with India's intricate, multi-layered labor laws and tax reforms, which is especially important for early-stage hiring. The regulatory framework requires careful navigation to avoid penalties and ensure proper adherence to employment and taxation requirements. The Reserve Bank of India's deputy governor has directed financial entities' ombudsmen to enhance their complaint resolution mechanisms. This regulatory directive emphasizes the importance of effective grievance redressal systems within India's financial sector, ensuring that financial institutions maintain robust compliance frameworks for handling customer complaints. The move strengthens regulatory oversight and consumer protection in the financial services industry, which is critical for maintaining public confidence in financial institutions and ensuring adherence to RBI's regulatory standards.",
@@ -9,22 +121,26 @@
       "source": "The Economic Times",
       "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/india-seeks-to-quash-adani-airports-nicotine-pouch-court-challenge-citing-illegality-health-risk/articleshow/132363621.cms",
       "rank": 1,
-      "final_score": 0.565171,
+      "final_score": 0.4672,
       "score_breakdown": {
         "bm25": 0.30705909388161706,
         "bi_encoder": 0.6045136526226997,
         "cross_encoder": 1.6118876707718477e-05,
-        "recency": 0.9928262700266925,
+        "recency": 0.989601566644282,
         "completeness": 1.0,
         "grant_deadline": null,
         "grant_amount": null,
         "grant_eligibility_match": null,
-        "source_credibility": 0.5
+        "grant_indian_ngo_relevance": null,
+        "grant_is_indian_ngo_relevant": null,
+        "grant_deadline_passed": null,
+        "source_credibility": 0.5,
+        "news_indian_ngo_relevance": 0.45193147756350405
       }
     }
   ],
   "total_candidates": 10,
-  "returned_count": 1,
+  "returned_count": 5,
   "top_fraction": 0.1,
   "fusion_method": "weighted_sum",
   "grant_weights": {
@@ -38,11 +154,12 @@
     "grant_eligibility_match": 0.1
   },
   "news_weights": {
-    "bm25": 0.15,
+    "bm25": 0.2,
     "bi_encoder": 0.2,
-    "cross_encoder": 0.2,
-    "recency": 0.25,
-    "completeness": 0.1,
-    "source_credibility": 0.1
+    "cross_encoder": 0.25,
+    "recency": 0.03,
+    "completeness": 0.2,
+    "source_credibility": 0.02,
+    "news_indian_ngo_relevance": 0.1
   }
 }

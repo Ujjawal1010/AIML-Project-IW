@@ -1,74 +1,32 @@
 {
   "valid_links": [
     {
-      "title": "Financial Assistance for Promotion of Guru-Shishya Parampara (Repertory Grant) | Ministry of Culture",
-      "url": "https://culture.gov.in/offering/schemes-services/financial-assistance-promotion-guru-shishya-parampara-repertory-grant",
+      "title": "C-CAMP SAATHI 2026 | National Call for Social Innovations",
+      "url": "https://ngoportal.org/c-camp-saathi-2026-social-innovation-call/",
       "type": "grant",
-      "context_summary": "The Ministry of Culture has issued a notice inviting applications under the Guru-Shishya Parampara Repertory Grant Scheme for the year 2026-27, posted 4 days ago.",
+      "context_summary": "Active open call for applications supporting grassroots and social innovations addressing national challenges, with a deadline of 15 July 2026.",
       "publish_date": "Recent"
     },
     {
-      "title": "Grant-in-Aid Scheme for Educational Research and Seminars in India - fundsforNGOs",
-      "url": "https://www2.fundsforngos.org/individuals/grant-in-aid-scheme-for-educational-research-and-seminars-in-india/",
+      "title": "India-Sri Lanka Foundation Grants 2026 | NGOportal",
+      "url": "https://ngoportal.org/india-sri-lanka-foundation-call-for-project-proposals-2026/",
       "type": "grant",
-      "context_summary": "An active rolling grant offering up to ₹5 lakh for eligible educational research and seminar activities in India, with a deadline of 31 December 2026, posted 5 days ago.",
+      "context_summary": "Active call for project proposals from the India-Sri Lanka Foundation offering funding to NGOs, institutions, and organizations in 2026.",
       "publish_date": "Recent"
     },
     {
-      "title": "Application Open for Terraformation Accelerator 2026 - OnePurpos",
-      "url": "https://onepurpos.in/openings/grants/application-open-for-terraformation-accelerator-2026-terraformation-opg-26-00129",
-      "type": "grant",
-      "context_summary": "India's social impact platform OnePurpos lists an open application call for the Terraformation Accelerator 2026, posted 2 days ago.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "Request for Applications: Local Impact Mini-Grants - fundsforNGOs",
-      "url": "https://www2.fundsforngos.org/construction/request-for-applications-local-impact-mini-grants/",
-      "type": "grant",
-      "context_summary": "An active mini-grant program offering $500–$3,000 USD to community organisations focused on digital financial inclusion and open payments, with a deadline of 11 November 2026, posted 9 hours ago.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "Invitation for Research Pre-Proposals for Funding by ICAR-NASF",
-      "url": "https://icar.org.in/en/invitation-research-pre-proposals-funding-icar-nasf-0",
-      "type": "grant",
-      "context_summary": "The Indian Council of Agricultural Research is inviting research pre-proposals for funding under the ICAR-NASF scheme, representing an active government grant call.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "Requests for Proposals and Tenders - devnetjobsindia.org",
-      "url": "https://www.devnetjobsindia.org/rfp_assignments.aspx",
-      "type": "grant",
-      "context_summary": "An active RFP listing from Project Concern International India (PCI India) for supply, installation, commissioning and training of laboratory equipment, with an application deadline of 13 July 2026.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "NGO Grants Application Processing System - Ministry of Finance",
-      "url": "https://mofapp.nic.in/ngogrant/Default.aspx",
-      "type": "grant",
-      "context_summary": "The Government of India's official NGO Grants Application Processing System is actively facilitating NGO grant applications to the Ministry, with a recent update posted 1 day ago.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "CSR Reforms and the Future of India's Development Ecosystem | India CSR",
-      "url": "https://indiacsr.in/csr-reforms-future-india-development-ecosystem/",
+      "title": "Govt launches PANKHUDI portal to boost CSR partnerships for women and child welfare",
+      "url": "https://ddnews.gov.in/en/govt-launches-pankhudi-portal-to-boost-csr-partnerships-for-women-and-child-welfare/",
       "type": "news",
-      "context_summary": "A time-sensitive analysis published 1 week ago covering proposed CSR regulatory amendments in India, including the role of the Social Stock Exchange in structuring development partnerships.",
+      "context_summary": "The Ministry of Women and Child Development launched the PANKHUDI digital portal to streamline CSR and partnership initiatives focused on women and child development.",
       "publish_date": "Recent"
     },
     {
-      "title": "Latest Corporate Law & Regulatory Updates 2026 — MCA, SEBI, RBI, NCLT | corplawupdates.in",
-      "url": "https://www.corplawupdates.in/updates",
+      "title": "Non-profit organisation: Latest News & Videos, Photos about non profit organisation",
+      "url": "https://economictimes.indiatimes.com/topic/non-profit-organisation",
       "type": "news",
-      "context_summary": "A daily-updated regulatory news hub covering MCA circulars, SEBI notifications, RBI guidelines, and IBC updates relevant to non-profit compliance in India, updated 2 days ago.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "India-UK FTA: Pharma Industry Flags Regulatory Priorities Ahead of July 15 Rollout | Economic Times",
-      "url": "https://economictimes.indiatimes.com/topic/regulatory-compliance-in-india",
-      "type": "news",
-      "context_summary": "A recent article from 1 day ago reporting on India-UK Free Trade Agreement regulatory priorities, with implications for compliance-sensitive sectors including non-profits and CSR-funded health programmes.",
-      "publish_date": "Recent"
+      "context_summary": "Recent news coverage including a tax department update that condoned delays for non-profit applications filed between October 2025 and March 2026, protecting donor tax deductions.",
+      "publish_date": "2 days ago"
     }
   ]
 }
