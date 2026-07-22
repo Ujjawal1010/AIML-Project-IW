@@ -242,7 +242,7 @@ Rerank_Node/model_cache/
 ### 1. Verify Server Health Locally
 
 ```bash
-conda activate impact-weaver
+conda activate impact-weaver-news-and-grants
 uvicorn api:app --host 0.0.0.0 --port 8000
 ```
 
@@ -265,22 +265,22 @@ Expected response:
 Create a service file:
 
 ```bash
-sudo nano /etc/systemd/system/impact-weaver.service
+sudo nano /etc/systemd/system/impact-weaver-news-and-grants.service
 ```
 
 Example service:
 
 ```ini
 [Unit]
-Description=Impact Weaver FastAPI Service
+Description=Impact Weaver News and Grants FastAPI Service
 After=network.target
 
 [Service]
 User=ubuntu
 Group=ubuntu
-WorkingDirectory=/opt/impact-weaver
-EnvironmentFile=/opt/impact-weaver/.env
-ExecStart=/home/ubuntu/miniforge3/envs/impact-weaver/bin/uvicorn api:app --host 0.0.0.0 --port 8000 --workers 1
+WorkingDirectory=/opt/impact-weaver-news-and-grants
+EnvironmentFile=/opt/impact-weaver-news-and-grants/.env
+ExecStart=/home/ubuntu/miniforge3/envs/impact-weaver-news-and-grants/bin/uvicorn api:app --host 0.0.0.0 --port 8000 --workers 1
 Restart=always
 RestartSec=5
 
@@ -292,15 +292,15 @@ Enable and start:
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable impact-weaver
-sudo systemctl start impact-weaver
-sudo systemctl status impact-weaver
+sudo systemctl enable impact-weaver-news-and-grants
+sudo systemctl start impact-weaver-news-and-grants
+sudo systemctl status impact-weaver-news-and-grants
 ```
 
 View logs:
 
 ```bash
-journalctl -u impact-weaver -f
+journalctl -u impact-weaver-news-and-grants -f
 ```
 
 ### 3. Optional Reverse Proxy
