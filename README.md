@@ -30,8 +30,6 @@ that could:
 - understand whether a page is a grant or a news item
 - extract structured information from each page
 - rerank the extracted items using relevance signals
-<!-- - separate selected and not-selected items  -->
-<!-- - persist final results into MongoDB Atlas for downstream website use -->
 
 ## Solution Approach
 
@@ -147,46 +145,48 @@ Impact Weaver/
 
 ```bash
 sudo apt update
-sudo apt install -y git curl build-essential python3 python3-venv python3-pip
+sudo apt install -y git curl build-essential wget
 ```
 
-If Python 3.11 is preferred and not already installed:
-
+### 2. Install Miniforge
 ```bash
-sudo apt install -y software-properties-common
-sudo add-apt-repository ppa:deadsnakes/ppa -y
-sudo apt update
-sudo apt install -y python3.11 python3.11-venv python3.11-dev
+wget https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+
+bash Miniforge3-Linux-x86_64.sh
+
+source ~/miniforge3/bin/activate
+conda init bash
+source ~/.bashrc
 ```
 
-### 2. Clone the Repository
+Verify Installation:
+```bash
+conda --version
+```
+
+### 3. Clone the Repository
 
 ```bash
 git clone <repository-url> impact-weaver
 cd impact-weaver
 ```
 
-### 3. Create and Activate Virtual Environment
-
-Using the default Python:
+### 4. Create the Conda Environment
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+conda env create -f environment.yml
 ```
 
-Using Python 3.11:
+Activate it 
 
 ```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
+conda activate impact-weaver
 ```
 
-### 4. Install Python Dependencies
+To update the environment after dependency changes:
 
 ```bash
-pip install --upgrade pip
-pip install -r requirements.txt
+conda env update -f environment.yml --prune
 ```
 
 ### 5. Install Crawl4AI and Browser Dependencies
@@ -242,7 +242,7 @@ Rerank_Node/model_cache/
 ### 1. Verify Server Health Locally
 
 ```bash
-source .venv/bin/activate
+conda activate impact-weaver
 uvicorn api:app --host 0.0.0.0 --port 8000
 ```
 
@@ -280,7 +280,7 @@ User=ubuntu
 Group=ubuntu
 WorkingDirectory=/opt/impact-weaver
 EnvironmentFile=/opt/impact-weaver/.env
-ExecStart=/opt/impact-weaver/.venv/bin/uvicorn api:app --host 0.0.0.0 --port 8000 --workers 1
+ExecStart=/home/ubuntu/miniforge3/envs/impact-weaver/bin/uvicorn api:app --host 0.0.0.0 --port 8000 --workers 1
 Restart=always
 RestartSec=5
 
@@ -509,10 +509,10 @@ but not included in the selected output.
    FastAPI would enqueue jobs while workers perform crawling, extraction, and
    reranking.
 
-<!-- 5. **Improved deduplication**
+5. **Improved deduplication**
 
    Add URL canonicalization, title similarity, and content similarity checks to
-   reduce duplicate grants and repeated news articles. -->
+   reduce duplicate grants and repeated news articles.
 
 6. **Feedback-driven ranking**
 

@@ -1,0 +1,14 @@
+name: impact-weaver
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+  - pip
+
+  # Packages required by Playwright/Crawl4AI
+  - git
+  - curl
+
+  - pip:
+      - -r requirements.txt
