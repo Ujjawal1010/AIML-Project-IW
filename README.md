@@ -215,10 +215,9 @@ MONGODB_URI="your-mongodb-atlas-uri"
 Optional MongoDB variables:
 
 ```env
-MONGODB_DATABASE="impact_weaver"
-MONGODB_SELECTED_COLLECTION="Selected items"
-MONGODB_NOT_SELECTED_NEWS_COLLECTION="Not Selected News items"
-MONGODB_NOT_SELECTED_GRANT_COLLECTION="Not Selected Grant items"
+MONGODB_SELECTED_COLLECTION="ai_news_grants"
+MONGODB_NOT_SELECTED_NEWS_COLLECTION="ai_not_selected_news"
+MONGODB_NOT_SELECTED_GRANT_COLLECTION="ai_not_selected_grants"
 ```
 
 Do not commit `.env` to git.
@@ -438,9 +437,9 @@ GET /pipeline/jobs/{pipeline_run_id}
 
 The API stores items in three MongoDB Atlas collections:
 
-- `Selected items`
-- `Not Selected News items`
-- `Not Selected Grant items`
+- `ai_news_grants`
+- `ai_not_selected_news`
+- `ai_not_selected_grants`
 
 Each saved document includes:
 

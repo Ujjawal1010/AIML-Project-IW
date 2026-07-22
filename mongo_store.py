@@ -20,10 +20,9 @@ except ImportError:  # pragma: no cover - handled at runtime with a clear messag
 
 load_dotenv()
 
-DEFAULT_DATABASE_NAME = "impact_weaver"
-DEFAULT_SELECTED_COLLECTION = "Selected items"
-DEFAULT_NOT_SELECTED_NEWS_COLLECTION = "Not Selected News items"
-DEFAULT_NOT_SELECTED_GRANT_COLLECTION = "Not Selected Grant items"
+DEFAULT_SELECTED_COLLECTION = "ai_news_grants"
+DEFAULT_NOT_SELECTED_NEWS_COLLECTION = "ai_not_selected_news"
+DEFAULT_NOT_SELECTED_GRANT_COLLECTION = "ai_not_selected_grants"
 
 
 class MongoStoreError(RuntimeError):
@@ -46,14 +45,6 @@ def validate_mongo_config() -> None:
             "pymongo is not installed. Install dependencies with `pip install -r requirements.txt`."
         )
     _required_mongodb_uri()
-
-
-def _database_name() -> str:
-    return (
-        os.getenv("MONGODB_DATABASE")
-        or os.getenv("MONGODB_DB_NAME")
-        or DEFAULT_DATABASE_NAME
-    )
 
 
 def _collection_names() -> Dict[str, str]:
@@ -151,12 +142,11 @@ def save_pipeline_outputs_to_mongo(
     IST = timezone(timedelta(hours=5, minutes=30))
     saved_at = datetime.now(IST)
     collection_names = _collection_names()
-    database_name = _database_name()
-
     client = None
     try:
         client = MongoClient(_required_mongodb_uri(), serverSelectionTimeoutMS=10000)
-        database = client[database_name]
+        database = client.get_default_database()
+        database_name = database.name
 
         selected_count = _insert_many_if_present(
             database[collection_names["selected"]],
