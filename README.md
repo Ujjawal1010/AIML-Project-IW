@@ -174,7 +174,7 @@ cd impact-weaver-news-and-grants
 ### 4. Create the Conda Environment
 
 ```bash
-conda env create -f environment.yml
+conda env create -f setup.yml
 ```
 
 Activate it 
@@ -186,7 +186,7 @@ conda activate impact-weaver-news-and-grants
 To update the environment after dependency changes:
 
 ```bash
-conda env update -f environment.yml --prune
+conda env update -f setup.yml --prune
 ```
 
 ### 5. Install Crawl4AI and Browser Dependencies
