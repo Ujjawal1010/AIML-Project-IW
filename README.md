@@ -167,8 +167,8 @@ conda --version
 ### 3. Clone the Repository
 
 ```bash
-git clone <repository-url> impact-weaver
-cd impact-weaver
+git clone <repository-url> impact-weaver-news-and-grants
+cd impact-weaver-news-and-grants
 ```
 
 ### 4. Create the Conda Environment
@@ -180,7 +180,7 @@ conda env create -f environment.yml
 Activate it 
 
 ```bash
-conda activate impact-weaver
+conda activate impact-weaver-news-and-grants
 ```
 
 To update the environment after dependency changes:
