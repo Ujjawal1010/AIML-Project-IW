@@ -55,7 +55,7 @@ def create_impact_weaver_agent():
     # Initializing the LLM (via Groq)
     llm = ChatOpenAI(
         api_key=os.environ["LITELLM_API_KEY"],
-        model="lite",
+        model="pro",
         base_url="https://llm.impactweaver.com",
         temperature=0.1,
     )
