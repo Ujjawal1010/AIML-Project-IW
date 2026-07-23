@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import copy
 import os
 import sys
-from datetime import datetime, timezone, timedelta    
-from typing import Any, Dict, Iterable, List, Tuple
+from datetime import datetime, timezone, timedelta
+from typing import Annotated, Any, Dict, Iterable, List, Literal, Optional, Tuple, Union
 
 from dotenv import load_dotenv
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 try:
     from pymongo import MongoClient
@@ -27,6 +27,69 @@ DEFAULT_NOT_SELECTED_GRANT_COLLECTION = "ai_not_selected_grants"
 
 class MongoStoreError(RuntimeError):
     """Raised when MongoDB persistence cannot be completed."""
+
+
+class MongoScoreBreakdown(BaseModel):
+    """Score fields saved with each MongoDB document."""
+
+    model_config = ConfigDict(extra="allow")
+
+    bm25: float
+    bi_encoder: float
+    cross_encoder: float
+    recency: float
+    completeness: float
+    grant_deadline: Optional[float] = None
+    grant_amount: Optional[float] = None
+    grant_eligibility_match: Optional[float] = None
+    grant_indian_ngo_relevance: Optional[float] = None
+    grant_is_indian_ngo_relevant: Optional[bool] = None
+    grant_deadline_passed: Optional[bool] = None
+    source_credibility: Optional[float] = None
+    news_indian_ngo_relevance: Optional[float] = None
+
+
+class MongoItemDocumentBase(BaseModel):
+    """Common fields required on every item saved to MongoDB."""
+
+    model_config = ConfigDict(extra="allow")
+
+    title: str
+    rank: Optional[int] = None
+    score_breakdown: MongoScoreBreakdown
+    pipeline_run_id: str
+    selection_status: Literal["selected", "not_selected_news", "not_selected_grant"]
+    saved_at: datetime
+    saved_at_iso: str
+
+
+class MongoGrantDocument(MongoItemDocumentBase):
+    category: Literal["grant"]
+    description: Optional[str] = None
+    funding_amount: Optional[str] = None
+    eligibility: Optional[str] = None
+    start_date: Optional[str] = None
+    end_date: Optional[str] = None
+    application_mode: Optional[str] = None
+    application_url: Optional[str] = None
+    final_score: bool
+
+
+class MongoNewsDocument(MongoItemDocumentBase):
+    category: Literal["news"]
+    summary: Optional[str] = None
+    published_date: Optional[str] = None
+    source: Optional[str] = None
+    publisher: Optional[str] = None
+    url: Optional[str] = None
+    final_score: float
+
+
+MongoItemDocument = Annotated[
+    Union[MongoGrantDocument, MongoNewsDocument],
+    Field(discriminator="category"),
+]
+MONGO_ITEM_DOCUMENT_ADAPTER = TypeAdapter(MongoItemDocument)
 
 
 def _required_mongodb_uri() -> str:
@@ -107,13 +170,21 @@ def _documents_for_items(
 ) -> List[Dict[str, Any]]:
     saved_at_iso = saved_at.isoformat()
     documents: List[Dict[str, Any]] = []
-    for item in items:
-        document = copy.deepcopy(item)
+    for index, item in enumerate(items, start=1):
+        document = dict(item)
         document["pipeline_run_id"] = pipeline_run_id
         document["selection_status"] = selection_status
         document["saved_at"] = saved_at
         document["saved_at_iso"] = saved_at_iso
-        documents.append(document)
+        try:
+            validated_document = MONGO_ITEM_DOCUMENT_ADAPTER.validate_python(document)
+        except ValidationError as exc:
+            title = item.get("title") or item.get("url") or item.get("application_url") or "<untitled>"
+            raise MongoStoreError(
+                f"MongoDB document schema validation failed for {selection_status} "
+                f"item #{index} ({title}): {exc}"
+            ) from exc
+        documents.append(validated_document.model_dump())
     return documents
 
 

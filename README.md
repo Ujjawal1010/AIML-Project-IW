@@ -358,6 +358,12 @@ curl -X POST "http://127.0.0.1:8000/pipeline/run" \
   -d '{}'
 ```
 
+When using Swagger UI at `/docs`, do not submit the generated placeholder
+values such as `"master_query": "string"` or `"query": "string"`. Either send
+`{}` for the default full run, or set those fields to `null` unless you are
+intentionally providing a custom search/reranking query. The API treats blank
+strings and the Swagger `"string"` placeholder as omitted.
+
 ### Run Pipeline with Metadata and Not Selected Items
 
 ```bash
@@ -448,6 +454,13 @@ Each saved document includes:
 - `selection_status`,
 - `saved_at`,
 - `saved_at_iso`.
+
+Before insertion, each document is validated with the MongoDB persistence
+schema in `mongo_store.py`. Grant documents require `category: "grant"` and a
+boolean `final_score`; news documents require `category: "news"` and a numeric
+`final_score`. Both document types require `title`, `score_breakdown`, and the
+MongoDB metadata fields listed above. Extra item fields are preserved so future
+reranking signals can be stored without changing the database writer.
 
 The selected collection contains the items returned by the reranker. The not
 selected collections contain scored grants and news items that were processed
