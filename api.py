@@ -220,6 +220,7 @@ def _run_async_for_pipeline(coro):
 
 
 def _run_pipeline_background(request_data: Dict[str, Any], pipeline_run_id: str) -> None:
+    print(f"Background pipeline job {pipeline_run_id} started.", file=sys.stderr)
     PIPELINE_JOBS[pipeline_run_id] = {"status": "running", "pipeline_run_id": pipeline_run_id}
     try:
         request = PipelineRunRequest(**request_data)
@@ -232,6 +233,7 @@ def _run_pipeline_background(request_data: Dict[str, Any], pipeline_run_id: str)
                 all_news_payload=run_data["all_news_payload"],
                 pipeline_run_id=pipeline_run_id,
             )
+            print(f"MongoDB save complete: {mongo_summary}", file=sys.stderr)
 
         PIPELINE_JOBS[pipeline_run_id] = {
             "status": "completed",
@@ -243,12 +245,14 @@ def _run_pipeline_background(request_data: Dict[str, Any], pipeline_run_id: str)
             },
             "mongo_save": mongo_summary or "skipped",
         }
+        print(f"Background pipeline job {pipeline_run_id} completed successfully.", file=sys.stderr)
     except Exception as exc:
         PIPELINE_JOBS[pipeline_run_id] = {
             "status": "failed",
             "pipeline_run_id": pipeline_run_id,
             "error": _error_detail(exc),
         }
+        print(f"Background pipeline job {pipeline_run_id} failed: {exc}", file=sys.stderr)
 
 
 @app.get("/health")
