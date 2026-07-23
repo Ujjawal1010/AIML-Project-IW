@@ -8,7 +8,7 @@ import uuid
 from typing import Any, Dict, Literal, Optional
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 import pipeline
 from mongo_store import (
@@ -25,6 +25,34 @@ PIPELINE_JOBS: Dict[str, Dict[str, Any]] = {}
 
 
 class PipelineRunRequest(BaseModel):
+    model_config = {
+        "json_schema_extra": {
+            "example": {
+                "master_query": None,
+                "query": None,
+                "limit": None,
+                "skip_agent": False,
+                "skip_extract": False,
+                "provider": "litellm_proxy/lite",
+                "input_format": "markdown",
+                "chunk_token_threshold": 1200,
+                "overlap_rate": 0.1,
+                "no_chunking": False,
+                "temperature": 0.0,
+                "max_tokens": 1500,
+                "top_fraction": 0.1,
+                "top_k": None,
+                "per_category_top": False,
+                "fusion_method": "weighted_sum",
+                "no_semantic_rerank": False,
+                "allow_remote_model_downloads": False,
+                "save_to_mongo": True,
+                "include_not_selected": False,
+                "include_metadata": False,
+            }
+        }
+    }
+
     master_query: Optional[str] = Field(
         None,
         description="Optional custom query for the discovery agent.",
@@ -74,6 +102,18 @@ class PipelineRunRequest(BaseModel):
         False,
         description="Wrap the selected JSON with run metadata.",
     )
+
+    @field_validator("master_query", "query", mode="before")
+    @classmethod
+    def _normalise_optional_text(cls, value: Any) -> Optional[str]:
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            return value
+        value = value.strip()
+        if not value or value == "string":
+            return None
+        return value
 
 
 def _pipeline_args_from_request(request: PipelineRunRequest, pipeline_run_id: str):
