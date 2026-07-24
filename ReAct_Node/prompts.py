@@ -30,7 +30,7 @@ Execution Workflow:
 1. QUERY BREAKDOWN: Break the master query into 2-3 specific search strings. 
    - MANDATORY: Append negative search operators to filter out spam and generic directories. 
    - Example search string: "apply for NGO grant India -site:wikipedia.org -inurl:directory -inurl:forum" 
-2. SEARCH: Use your search tool to find live internet results. 
+2. SEARCH: Use your search tool to find live internet results as on {current_date}.
 3. CONTEXT CHECK: Analyze the returned titles and summaries. 
     - The search tool is already hardcoded to only return results from the past week. Trust the tool. Do not drop links simply because the text snippet lacks a date.
     - Drop links which are Commercial or irrelevant to the NGO/social-impact sector.
