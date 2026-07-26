@@ -54,6 +54,10 @@ try:
         LLMConfig,
         LLMExtractionStrategy,
     )
+    try:
+        from crawl4ai.markdown_generation_strategy import DefaultMarkdownGenerator
+    except ImportError:
+        DefaultMarkdownGenerator = None
     _CRAWL4AI_IMPORT_ERROR = None
 except ImportError as e:
     AsyncWebCrawler = None
@@ -62,6 +66,7 @@ except ImportError as e:
     CacheMode = None
     LLMConfig = None
     LLMExtractionStrategy = None
+    DefaultMarkdownGenerator = None
     _CRAWL4AI_IMPORT_ERROR = e
 
 
@@ -122,6 +127,9 @@ class GrantItem(BaseModel):
         None,
         description="The URL for applying, but only if the application mode is online and a link is present",
     )
+    main_media_url: Optional[str] = Field(
+        None, description="Link for the main media file (image or video) if it exists, otherwise null"
+    )
 
 
 class NewsItem(BaseModel):
@@ -147,6 +155,9 @@ class NewsItem(BaseModel):
     )
     url: Optional[str] = Field(
         None, description="A link to the full news article, if present"
+    )
+    main_media_url: Optional[str] = Field(
+        None, description="Link for the main media file (image or video) if it exists, otherwise null"
     )
 
 
@@ -200,8 +211,10 @@ GRANT_EXTRACTION_INSTRUCTION = (
     "opportunity details from the main page content only. Return exactly one grant "
     "item for this URL. Include the title, description, funding_amount, eligibility, "
     "start_date, end_date or deadline, application_mode, and application_url whenever "
-    "they are present. Ignore navigation, ads, related posts, generic guides, comments, "
-    "and unrelated page recommendations."
+    "they are present. IMPORTANT: Extract the URL of the first available relevant image "
+    "(e.g., from ![alt](url) or <img src='url'>) into main_media_url. Even if it's not "
+    "strictly a 'main' image, pick the first image in the article! "
+    "Ignore ads, generic guides, and unrelated recommendations."
 )
 
 NEWS_EXTRACTION_INSTRUCTION = (
@@ -212,8 +225,10 @@ NEWS_EXTRACTION_INSTRUCTION = (
     "stakeholders, policy or funding implications, sector impact, and why it matters "
     "for Indian NGOs or the social-impact sector. Put the posted date in "
     "'published_date'. Put the publisher, department, or author in 'publisher'. "
-    "Put the original article URL in 'url'. Ignore navigation, ads, comments, "
-    "related posts, sidebars, and unrelated recommendations."
+    "Put the original article URL in 'url'. IMPORTANT: Extract the URL of the first "
+    "available relevant image (e.g., from ![alt](url) or <img src='url'>) into "
+    "main_media_url. Even if it's not strictly a 'main' image, pick the first image "
+    "in the article! Ignore ads, comments, sidebars, and unrelated recommendations."
 )
 
 
@@ -301,6 +316,7 @@ def _fallback_item_for_link(source_link: Dict[str, Any], link_type: Optional[str
             "end_date": None,
             "application_mode": None,
             "application_url": source_link.get("url"),
+            "main_media_url": None,
         }
     return {
         "category": "news",
@@ -309,6 +325,7 @@ def _fallback_item_for_link(source_link: Dict[str, Any], link_type: Optional[str
         "published_date": source_link.get("publish_date"),
         "publisher": None,
         "url": source_link.get("url"),
+        "main_media_url": None,
     }
 
 
@@ -323,6 +340,7 @@ def _normalise_grant_item(source_link: Dict[str, Any], item: Dict[str, Any]) -> 
         "end_date": item.get("end_date"),
         "application_mode": item.get("application_mode"),
         "application_url": item.get("application_url"),
+        "main_media_url": item.get("main_media_url"),
     }
 
 
@@ -338,6 +356,7 @@ def _merge_grant_items(source_link: Dict[str, Any], candidates: List[dict]) -> d
         "end_date": None,
         "application_mode": None,
         "application_url": None,
+        "main_media_url": None,
     }
     for candidate in candidates:
         normalised = _normalise_grant_item(source_link, candidate)
@@ -362,6 +381,7 @@ def _normalise_news_item(source_link: Dict[str, Any], item: Dict[str, Any]) -> d
         "published_date": item.get("published_date"),
         "publisher": _first_present(item.get("publisher"), item.get("source")),
         "url": item.get("url"),
+        "main_media_url": item.get("main_media_url"),
     }
 
 
@@ -394,6 +414,7 @@ def _merge_news_items(source_link: Dict[str, Any], candidates: List[dict]) -> di
             next((item.get("url") for item in normalised_items if item.get("url")), None),
             source_link.get("url"),
         ),
+        "main_media_url": next((item.get("main_media_url") for item in normalised_items if item.get("main_media_url")), None),
     }
 
 
@@ -490,10 +511,26 @@ async def extract_from_url(
     )
 
     # -- 2c. Strategy goes inside CrawlerRunConfig, NOT directly in arun() --
-    crawl_config = CrawlerRunConfig(
-        extraction_strategy=llm_strategy,
-        cache_mode=CacheMode.BYPASS,  # always fetch fresh content, don't use cache
-    )
+    markdown_generator = None
+    if DefaultMarkdownGenerator is not None:
+        try:
+            markdown_generator = DefaultMarkdownGenerator(
+                options={"ignore_images": False}
+            )
+        except Exception:
+            markdown_generator = None
+
+    crawl_config_kwargs = {
+        "extraction_strategy": llm_strategy,
+        "cache_mode": CacheMode.BYPASS,  # always fetch fresh content, don't use cache
+        "exclude_external_images": False,
+        "excluded_tags": ["script", "style", "header", "footer", "nav", "svg", "iframe"],
+        "magic": True,  # Enables lazy loading, scrolling, and advanced bot evasion to ensure images load
+    }
+    if markdown_generator is not None:
+        crawl_config_kwargs["markdown_generator"] = markdown_generator
+
+    crawl_config = CrawlerRunConfig(**crawl_config_kwargs)
 
     # -- 2d. Browser configuration (headless crawler) ------------------------
     browser_cfg = BrowserConfig(headless=headless)

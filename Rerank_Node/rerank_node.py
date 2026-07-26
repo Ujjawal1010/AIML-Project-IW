@@ -193,6 +193,7 @@ class GrantItem(BaseModel):
     end_date: Optional[str] = Field(None, description="The application deadline / closing date for the grant, if present")
     application_mode: Optional[str] = Field(None, description="Mode of application, such as online, offline, email, postal, or not specified")
     application_url: Optional[str] = Field(None, description="The URL for applying, but only if the application mode is online and a link is present")
+    main_media_url: Optional[str] = Field(None, description="Link for the main media file (image or video) if it exists")
 
 
 class NewsItem(BaseModel):
@@ -203,6 +204,7 @@ class NewsItem(BaseModel):
     published_date: str = Field(None, description="The date the news item was published or posted, if present")
     source: str = Field(None, description="The publisher, department, or author of the news item, if stated")
     url: str = Field(None, description="A link to the full news article, if present")
+    main_media_url: Optional[str] = Field(None, description="Link for the main media file (image or video) if it exists")
 
 
 ExtractedItem = Union[GrantItem, NewsItem],Field(discriminator="category")

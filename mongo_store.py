@@ -61,6 +61,7 @@ class MongoItemDocumentBase(BaseModel):
     selection_status: Literal["selected", "not_selected_news", "not_selected_grant"]
     saved_at: datetime
     saved_at_iso: str
+    main_media_url: Optional[str] = None
 
 
 class MongoGrantDocument(MongoItemDocumentBase):
