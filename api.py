@@ -6,8 +6,13 @@ import asyncio
 import sys
 import uuid
 from typing import Any, Dict, Literal, Optional
+import os
+import secrets
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException
+# pyrefly: ignore [missing-import]
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Depends, status
+# pyrefly: ignore [missing-import]
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field, field_validator
 
 import pipeline
@@ -20,7 +25,20 @@ from mongo_store import (
 )
 
 
-app = FastAPI(title="Impact Weaver Pipeline API", version="1.0.0")
+security = HTTPBasic()
+
+def verify_credentials(credentials: HTTPBasicCredentials = Depends(security)):
+    correct_username = secrets.compare_digest(credentials.username, os.getenv("API_USERNAME"))
+    correct_password = secrets.compare_digest(credentials.password, os.getenv("API_PASSWORD"))
+    if not (correct_username and correct_password):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect username or password",
+            headers={"WWW-Authenticate": "Basic"},
+        )
+    return credentials.username
+
+app = FastAPI(title="Impact Weaver Pipeline API", version="1.0.0", dependencies=[Depends(verify_credentials)])
 PIPELINE_JOBS: Dict[str, Dict[str, Any]] = {}
 
 
