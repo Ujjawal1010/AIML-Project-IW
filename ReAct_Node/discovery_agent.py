@@ -48,7 +48,7 @@ class DiscoveryOutput(BaseModel):
 def create_impact_weaver_agent():
     # Creates and compiles the ReAct Agent Graph.
     limiter = ToolCallLimitMiddleware(
-        run_limit=5, 
+        run_limit=10, 
         exit_behavior="end" # Forces the agent to stop and emit a final message
     )
 

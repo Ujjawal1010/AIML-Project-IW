@@ -445,11 +445,11 @@ async def extract_from_url(
         link_type: Optional[str] = None,
         provider: str = "litellm_proxy/lite",
         input_format: str = "markdown",  # the input file type being passed to LLM
-        chunk_token_threshold: int = 800,
+        chunk_token_threshold: int = 1000,
         overlap_rate: float = 0.1,  # 10% overlap so info isn't lost between chunks
         apply_chunking: bool = True,
         temperature: float = 0.0,  # controls creativity of LLM
-        max_tokens: int = 1500,  # maximum number of tokens LLM can return in answer
+        max_tokens: int = 5000,  # maximum number of tokens LLM can return in answer
         headless: bool = True,  # causes the browser to run invisibly in bg
 ) -> dict:
     """

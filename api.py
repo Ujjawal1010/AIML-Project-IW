@@ -8,6 +8,7 @@ import uuid
 from typing import Any, Dict, Literal, Optional
 import os
 import secrets
+import time
 
 # pyrefly: ignore [missing-import]
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Depends, status
@@ -28,8 +29,9 @@ from mongo_store import (
 security = HTTPBasic()
 
 def verify_credentials(credentials: HTTPBasicCredentials = Depends(security)):
-    correct_username = secrets.compare_digest(credentials.username, os.getenv("API_USERNAME"))
-    correct_password = secrets.compare_digest(credentials.password, os.getenv("API_PASSWORD"))
+    # Note: Added "" fallback to prevent TypeError if the .env variable is completely missing
+    correct_username = secrets.compare_digest(credentials.username, os.getenv("API_USERNAME", ""))
+    correct_password = secrets.compare_digest(credentials.password, os.getenv("API_PASSWORD", ""))
     if not (correct_username and correct_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -48,7 +50,7 @@ class PipelineRunRequest(BaseModel):
             "example": {
                 "master_query": None,
                 "query": None,
-                "limit": None,
+                "limit": 10,
                 "skip_agent": False,
                 "skip_extract": False,
                 "provider": "litellm_proxy/lite",
@@ -57,7 +59,7 @@ class PipelineRunRequest(BaseModel):
                 "overlap_rate": 0.1,
                 "no_chunking": False,
                 "temperature": 0.0,
-                "max_tokens": 1500,
+                "max_tokens": 10000,
                 "top_fraction": 0.1,
                 "top_k": None,
                 "per_category_top": False,
@@ -174,7 +176,13 @@ async def _run_pipeline_and_collect(
         validate_mongo_config()
 
     args = _pipeline_args_from_request(request, pipeline_run_id)
+    
+    start_time = time.perf_counter()
     pipeline_outputs = await pipeline.run_pipeline_outputs(args)
+    end_time = time.perf_counter()
+    
+    total_runtime_seconds = round(end_time - start_time, 2)
+    
     selected_payload = pipeline_outputs["selected"]
     all_grants_payload = pipeline_outputs["all_grants"]
     all_news_payload = pipeline_outputs["all_news"]
@@ -185,6 +193,7 @@ async def _run_pipeline_and_collect(
     )
     return {
         "pipeline_run_id": pipeline_run_id,
+        "total_runtime_seconds": total_runtime_seconds,
         "selected_payload": selected_payload,
         "all_grants_payload": all_grants_payload,
         "all_news_payload": all_news_payload,
@@ -203,6 +212,7 @@ def _response_for_request(
 
     response: Dict[str, Any] = {
         "pipeline_run_id": run_data["pipeline_run_id"],
+        "total_runtime_seconds": run_data.get("total_runtime_seconds"),
         "selected": selected_payload,
         "mongo_save": mongo_save,
     }
@@ -256,6 +266,7 @@ def _run_pipeline_background(request_data: Dict[str, Any], pipeline_run_id: str)
         PIPELINE_JOBS[pipeline_run_id] = {
             "status": "completed",
             "pipeline_run_id": pipeline_run_id,
+            "total_runtime_seconds": run_data.get("total_runtime_seconds"),
             "selected": run_data["selected_payload"],
             "not_selected": {
                 "grant_items": run_data["split_items"]["not_selected_grant_items"],

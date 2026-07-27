@@ -1,32 +1,25 @@
 {
   "valid_links": [
     {
-      "title": "C-CAMP SAATHI 2026 | National Call for Social Innovations",
-      "url": "https://ngoportal.org/c-camp-saathi-2026-social-innovation-call/",
-      "type": "grant",
-      "context_summary": "Active open call for applications supporting grassroots and social innovations addressing national challenges, with a deadline of 15 July 2026.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "India-Sri Lanka Foundation Grants 2026 | NGOportal",
-      "url": "https://ngoportal.org/india-sri-lanka-foundation-call-for-project-proposals-2026/",
-      "type": "grant",
-      "context_summary": "Active call for project proposals from the India-Sri Lanka Foundation offering funding to NGOs, institutions, and organizations in 2026.",
-      "publish_date": "Recent"
-    },
-    {
-      "title": "Govt launches PANKHUDI portal to boost CSR partnerships for women and child welfare",
-      "url": "https://ddnews.gov.in/en/govt-launches-pankhudi-portal-to-boost-csr-partnerships-for-women-and-child-welfare/",
+      "title": "India Civic Freedom Monitor - ICNL",
+      "url": "https://www.icnl.org/resources/civic-freedom-monitor/india",
       "type": "news",
-      "context_summary": "The Ministry of Women and Child Development launched the PANKHUDI digital portal to streamline CSR and partnership initiatives focused on women and child development.",
-      "publish_date": "Recent"
+      "context_summary": "Reports a proposed draft amendment to India's Foreign Contribution (Regulation) Act in March 2026, introducing restrictive provisions including state seizure of non-profit assets, directly relevant to the non-profit regulatory landscape in India.",
+      "publish_date": "3 days ago"
     },
     {
-      "title": "Non-profit organisation: Latest News & Videos, Photos about non profit organisation",
-      "url": "https://economictimes.indiatimes.com/topic/non-profit-organisation",
+      "title": "Regulatory Changes in India: Latest News & Videos, Photos - Economic Times",
+      "url": "https://economictimes.indiatimes.com/topic/regulatory-changes-in-india",
       "type": "news",
-      "context_summary": "Recent news coverage including a tax department update that condoned delays for non-profit applications filed between October 2025 and March 2026, protecting donor tax deductions.",
-      "publish_date": "2 days ago"
+      "context_summary": "Covers India's government review of industrial corridor frameworks and NITI Aayog stakeholder consultations on policy and regulatory changes, relevant to the current regulatory affairs environment in India.",
+      "publish_date": "1 day ago"
+    },
+    {
+      "title": "Regulatory Compliance in India: Latest News & Videos, Photos - Economic Times",
+      "url": "https://economictimes.indiatimes.com/topic/regulatory-compliance-in-india",
+      "type": "news",
+      "context_summary": "Highlights industry advocacy for equitable regulatory treatment across broadcast platforms and pending TRAI recommendations, reflecting active regulatory compliance developments in India.",
+      "publish_date": "1 day ago"
     }
   ]
 }

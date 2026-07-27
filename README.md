@@ -58,6 +58,66 @@ The current codebase implements the pipeline in the following stages:
    - `publish_date`
 
 2. **Extraction Node**
+# Impact Weaver AI/ML Project Pipeline
+
+This project is an automated discovery, extraction, reranking, and persistence
+pipeline for identifying relevant grants, funding opportunities, and nonprofit
+sector news for Indian NGOs.
+
+## Table of Contents
+
+- [Problem Statement](#problem-statement)
+- [Solution Approach](#solution-approach)
+- [Project Structure](#project-structure)
+- [Ubuntu 22.04 Server Setup](#ubuntu-2204-server-setup)
+- [Production Run Steps](#production-run-steps)
+- [API Usage](#api-usage)
+- [MongoDB Persistence](#mongodb-persistence)
+- [Known Issues](#known-issues)
+- [Future Scope](#future-scope)
+
+## Problem Statement
+
+The earlier website flow was posting unwanted and irrelevant articles because
+the search and filtering logic was mainly based on keyword or word matching.
+This approach was brittle: pages could match the right words but still be
+generic, outdated, promotional, duplicated, or irrelevant to Indian NGOs.
+
+The project needed a more sophisticated, automated, and LLM-assisted approach
+that could:
+
+- discover relevant links from live search results
+- understand whether a page is a grant or a news item
+- extract structured information from each page
+- rerank the extracted items using relevance signals
+
+## Solution Approach
+
+### Workflow Diagram
+
+![Final AI/ML Project Workflow](Final_AIML_Project_Workflow.drawio.png)
+
+### Current Implemented Workflow
+
+The current codebase implements the pipeline in the following stages:
+
+1. **ReAct Discovery Node**
+
+   File: `ReAct_Node/discovery_agent.py`
+
+   The discovery node uses an LLM-powered ReAct style agent with live search
+   tools. Instead of relying only on keyword matching, it searches for current
+   grant opportunities, CSR funding opportunities, open calls, and nonprofit
+   sector news. The node then asks an LLM parser to return a structured JSON
+   object containing validated links with:
+
+   - `title`
+   - `url`
+   - `type`: `grant` or `news`
+   - `context_summary`
+   - `publish_date`
+
+2. **Extraction Node**
 
    File: `Extraction_Node/extraction_node.py`
 
@@ -66,10 +126,12 @@ The current codebase implements the pipeline in the following stages:
 
    Grant URLs are extracted into the `GrantItem` schema, which includes fields
    such as title, description, funding amount, eligibility, dates, application
-   mode, and application URL.
+   mode, application URL, and `main_media_url` for the primary image.
 
    News URLs are extracted into the `NewsItem` schema, which includes title,
-   summary, published date, publisher, and URL.
+   summary, published date, publisher, URL, and `main_media_url` for the primary image.
+   
+   To ensure images are reliably extracted while keeping LLM token usage cost-effective, the extractor processes raw HTML but aggressively prunes non-content tags (like `<script>`, `<style>`, and `<nav>`).
 
 3. **Rerank Node**
 
@@ -248,7 +310,7 @@ uvicorn api:app --host 0.0.0.0 --port 8000
 Check:
 
 ```bash
-curl http://127.0.0.1:8000/health
+curl -u username:admin http://127.0.0.1:8000/health
 ```
 
 Expected response:
@@ -316,6 +378,18 @@ Interactive API documentation is available at:
 http://<server-ip>:8000/docs
 ```
 
+### Authentication
+
+All API endpoints are protected by HTTP Basic Authentication. You must provide valid credentials using the `Authorization: Basic <base64>` header.
+The credentials **must** be configured via environment variables in your `.env` file:
+```env
+API_USERNAME=your_username
+API_PASSWORD=your_password
+```
+*(Note: If these variables are not set in your `.env` file, all API requests will fail as there is no longer a default login.)*
+
+When using `curl`, you can pass them via the `-u` flag.
+
 ### Health Check
 
 ```http
@@ -355,6 +429,7 @@ Example curl:
 ```bash
 curl -X POST "http://127.0.0.1:8000/pipeline/run" \
   -H "Content-Type: application/json" \
+  -u username:admin \
   -d '{}'
 ```
 
@@ -369,6 +444,7 @@ strings and the Swagger `"string"` placeholder as omitted.
 ```bash
 curl -X POST "http://127.0.0.1:8000/pipeline/run" \
   -H "Content-Type: application/json" \
+  -u admin:admin \
   -d '{
     "include_metadata": true,
     "include_not_selected": true
@@ -407,6 +483,8 @@ Response:
 }
 ```
 
+*Note: Background run progress (including start, success/failure, and MongoDB persistence events) is actively logged to the server console (`sys.stderr`). If running via systemd, you can monitor these logs using `journalctl -u impact-weaver-news-and-grants -f`.*
+
 Check job status:
 
 ```http
@@ -423,7 +501,7 @@ GET /pipeline/jobs/{pipeline_run_id}
 | `skip_agent` | boolean | `false` | Use saved discovery JSON instead of running live discovery. Mainly for local debugging. |
 | `skip_extract` | boolean | `false` | Use saved extraction JSON and run only reranking. Mainly for local debugging. |
 | `provider` | string | `litellm_proxy/lite` | LLM provider string used by the extraction node. |
-| `input_format` | enum | `markdown` | Crawl4AI content format: `markdown`, `html`, or `fit_markdown`. |
+| `input_format` | enum | `markdown` | Crawl4AI content format: `markdown`, `html`, or `fit_markdown`. **Note: The default is `markdown` to save tokens. If image extraction fails on certain sites, you can change this to `html` directly in the FastAPI Swagger body for 100% extraction accuracy.** |
 | `chunk_token_threshold` | integer | `1200` | Maximum token size per extraction chunk. |
 | `overlap_rate` | float | `0.1` | Chunk overlap ratio from `0.0` to `1.0`. |
 | `no_chunking` | boolean | `false` | Disable automatic chunking. |
