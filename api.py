@@ -13,6 +13,8 @@ import time
 # pyrefly: ignore [missing-import]
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Depends, status
 # pyrefly: ignore [missing-import]
+from fastapi.middleware.cors import CORSMiddleware
+# pyrefly: ignore [missing-import]
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field, field_validator
 
@@ -41,6 +43,19 @@ def verify_credentials(credentials: HTTPBasicCredentials = Depends(security)):
     return credentials.username
 
 app = FastAPI(title="Impact Weaver Pipeline API", version="1.0.0", dependencies=[Depends(verify_credentials)])
+
+# Fix for CORS Error from frontend (React/Vite)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 PIPELINE_JOBS: Dict[str, Dict[str, Any]] = {}
 
 
