@@ -44,13 +44,14 @@ def verify_credentials(credentials: HTTPBasicCredentials = Depends(security)):
 
 app = FastAPI(title="Impact Weaver Pipeline API", version="1.0.0", dependencies=[Depends(verify_credentials)])
 
+# Fetch CORS origins strictly from .env (comma-separated)
+_raw_origins = os.getenv("ALLOWED_ORIGINS", "")
+_allowed_origins = [o.strip() for o in _raw_origins.split(",") if o.strip()]
+
 # Fix for CORS Error from frontend (React/Vite)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=_allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -280,6 +280,13 @@ Optional MongoDB variables:
 MONGODB_SELECTED_COLLECTION="ai_news_grants"
 MONGODB_NOT_SELECTED_NEWS_COLLECTION="ai_not_selected_news"
 MONGODB_NOT_SELECTED_GRANT_COLLECTION="ai_not_selected_grants"
+
+# FastAPI Basic Authentication
+API_USERNAME="your_username"
+API_PASSWORD="your_password"
+
+# Optional: CORS Allowed Origins (Comma-separated for frontend)
+ALLOWED_ORIGINS="https://your-production-frontend.com"
 ```
 
 Do not commit `.env` to git.
